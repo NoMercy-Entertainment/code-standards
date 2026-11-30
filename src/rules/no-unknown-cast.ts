@@ -8,7 +8,13 @@
 
 import { AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
-// Disallow `value as unknown as T` unless a comment on the same line or the line directly above
+const escapeKeywords = new Set<AST_NODE_TYPES>([
+  AST_NODE_TYPES.TSUnknownKeyword,
+  AST_NODE_TYPES.TSNeverKeyword,
+  AST_NODE_TYPES.TSAnyKeyword,
+]);
+
+// Disallow `value as unknown|never|any as T` unless a comment on the same line or the line directly above
 // says why. A few double casts are forced by the types; each one must be deliberate.
 
 export const noUnknownCast = ESLintUtils.RuleCreator.withoutDocs({
@@ -16,7 +22,7 @@ export const noUnknownCast = ESLintUtils.RuleCreator.withoutDocs({
     type: 'suggestion',
     schema: [],
     messages: {
-      unknownCast: '`as unknown as {{type}}` — add a short inline comment justifying the double-cast, or type it at construction.',
+      unknownCast: '`as {{via}} as {{type}}` — add a short inline comment justifying the double-cast, or type it at construction.',
     },
   },
   defaultOptions: [],
@@ -36,7 +42,7 @@ export const noUnknownCast = ESLintUtils.RuleCreator.withoutDocs({
 
         if (inner.type !== AST_NODE_TYPES.TSAsExpression) return;
 
-        if (inner.typeAnnotation.type !== AST_NODE_TYPES.TSUnknownKeyword) return;
+        if (!escapeKeywords.has(inner.typeAnnotation.type)) return;
 
         const line = node.loc.start.line;
 
@@ -45,7 +51,10 @@ export const noUnknownCast = ESLintUtils.RuleCreator.withoutDocs({
         context.report({
           node,
           messageId: 'unknownCast',
-          data: { type: source.getText(node.typeAnnotation) },
+          data: {
+            via: source.getText(inner.typeAnnotation),
+            type: source.getText(node.typeAnnotation),
+          },
         });
       },
     };
