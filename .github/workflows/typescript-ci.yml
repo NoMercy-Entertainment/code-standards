@@ -1,14 +1,19 @@
-name: CI
+name: typescript-ci
 
 on:
   push:
     branches: [master]
+    paths: ['typescript/**', '.github/workflows/typescript-ci.yml']
   pull_request:
-    branches: [master]
+    paths: ['typescript/**', '.github/workflows/typescript-ci.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: typescript
 
 jobs:
   check:
@@ -20,6 +25,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: typescript/package-lock.json
 
       - name: Install dependencies
         run: npm ci

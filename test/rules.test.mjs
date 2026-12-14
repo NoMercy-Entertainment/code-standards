@@ -53,6 +53,19 @@ test('every rule is enforced by a setting that exists in a standard file, or say
   assert.ok(notEnforceable > 0);
 });
 
+test('TypeScript rules are enforced by the typescript/ package of this repo', () => {
+  assert.equal(fs.existsSync(path.join(root, 'ts')), false);
+  const rows = rowsOf('## Rules from the sources').filter((row) => row.startsWith('| `ts.'));
+  assert.ok(rows.length > 50);
+
+  for (const row of rows) {
+    assert.match(row, /\| (not enforceable by a tool|@nomercy-entertainment\/strict-typescript)/);
+    assert.equal(row.includes('ts/standard.json'), false);
+  }
+
+  assert.equal(readJson('typescript/package.json').name, '@nomercy-entertainment/strict-typescript');
+});
+
 test('a not-enforceable row names its reason', () => {
   const rows = rowsOf('## Rules from the sources').filter((row) => row.includes('not enforceable by a tool'));
   assert.ok(rows.length > 0);

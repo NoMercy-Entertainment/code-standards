@@ -13,7 +13,7 @@
   "bar.dry-strongly-encouraged-not-absolute": {
     "tool": "jscpd through strict-typescript",
     "partial": "only TypeScript has a duplicate detector in the sources, and the Rule of Three is a judgment",
-    "settings": [{ "file": "ts/standard.json", "contains": "\"ts.jscpd.duplicates\"" }]
+    "settings": [{ "file": "typescript/jscpd.json", "contains": "\"minTokens\"" }]
   },
   "bar.solid": { "notEnforceable": "design judgment: interfaces, constructor injection, god classes and growing switch statements need review" },
   "bar.no-bloat-yagni": {

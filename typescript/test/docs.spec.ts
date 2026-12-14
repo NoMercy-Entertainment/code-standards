@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { rules } from '../src/plugin.js';
 
 const root = path.resolve(import.meta.dirname, '..');
-const urlBase = 'https://github.com/NoMercy-Entertainment/strict-typescript/blob/master/';
+const urlBase = 'https://github.com/NoMercy-Entertainment/code-standards/blob/master/typescript/';
 
 function markdownFiles(): string[] {
   const docs = fs.readdirSync(path.join(root, 'docs'), { recursive: true, encoding: 'utf8' })

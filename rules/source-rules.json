@@ -1620,7 +1620,7 @@
       "title": "American English spelling",
       "sources": [
         {
-          "file": "strict-typescript/cspell.json",
+          "file": "code-standards/typescript/cspell.json",
           "line": 3
         }
       ]
@@ -1636,11 +1636,11 @@
           "line": 332
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 548
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 33
         }
       ]
@@ -1656,11 +1656,11 @@
           "line": 333
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 549
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 34
         }
       ]
@@ -1676,11 +1676,11 @@
           "line": 201
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 367
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 35
         }
       ]
@@ -1696,11 +1696,11 @@
           "line": 335
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 551
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 36
         }
       ]
@@ -1716,11 +1716,11 @@
           "line": 336
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 552
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 37
         }
       ]
@@ -1732,11 +1732,11 @@
       "title": "Custom rule no-compat-vocab",
       "sources": [
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 578
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 38
         }
       ]
@@ -1748,11 +1748,11 @@
       "title": "Custom rule no-history-comments",
       "sources": [
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 575
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 39
         }
       ]
@@ -1764,11 +1764,11 @@
       "title": "Custom rule no-object-literal-cast",
       "sources": [
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 576
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 40
         }
       ]
@@ -1784,11 +1784,11 @@
           "line": 200
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 366
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 41
         }
       ]
@@ -1800,11 +1800,11 @@
       "title": "Custom rule no-single-letter-ident",
       "sources": [
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 574
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 42
         }
       ]
@@ -1816,11 +1816,11 @@
       "title": "Custom rule no-unknown-cast",
       "sources": [
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 577
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 43
         }
       ]
@@ -1836,11 +1836,11 @@
           "line": 334
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 550
         },
         {
-          "file": "strict-typescript/src/plugin.ts",
+          "file": "code-standards/typescript/src/plugin.ts",
           "line": 44
         }
       ]
@@ -1856,7 +1856,7 @@
           "line": 117
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 189
         }
       ]
@@ -1872,7 +1872,7 @@
           "line": 93
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 177
         }
       ]
@@ -1888,7 +1888,7 @@
           "line": 94
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 178
         }
       ]
@@ -1904,7 +1904,7 @@
           "line": 95
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 179
         }
       ]
@@ -1920,7 +1920,7 @@
           "line": 331
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 547
         }
       ]
@@ -1936,7 +1936,7 @@
           "line": 231
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 395
         }
       ]
@@ -1952,7 +1952,7 @@
           "line": 325
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 541
         }
       ]
@@ -1968,7 +1968,7 @@
           "line": 326
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 542
         }
       ]
@@ -1984,7 +1984,7 @@
           "line": 291
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 454
         }
       ]
@@ -2000,7 +2000,7 @@
           "line": 203
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 368
         }
       ]
@@ -2016,7 +2016,7 @@
           "line": 132
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 647
         }
       ]
@@ -2032,7 +2032,7 @@
           "line": 134
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 649
         }
       ]
@@ -2048,7 +2048,7 @@
           "line": 230
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 394
         }
       ]
@@ -2064,7 +2064,7 @@
           "line": 157
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 230
         }
       ]
@@ -2080,7 +2080,7 @@
           "line": 180
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 334
         }
       ]
@@ -2096,7 +2096,7 @@
           "line": 181
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 335
         }
       ]
@@ -2112,7 +2112,7 @@
           "line": 263
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 426
         }
       ]
@@ -2128,7 +2128,7 @@
           "line": 264
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 427
         }
       ]
@@ -2144,7 +2144,7 @@
           "line": 261
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 424
         }
       ]
@@ -2160,7 +2160,7 @@
           "line": 262
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 425
         }
       ]
@@ -2176,7 +2176,7 @@
           "line": 267
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 430
         }
       ]
@@ -2192,7 +2192,7 @@
           "line": 268
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 431
         }
       ]
@@ -2208,7 +2208,7 @@
           "line": 265
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 428
         }
       ]
@@ -2224,7 +2224,7 @@
           "line": 266
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 429
         }
       ]
@@ -2240,7 +2240,7 @@
           "line": 3
         },
         {
-          "file": "strict-typescript/jscpd.json",
+          "file": "code-standards/typescript/jscpd.json",
           "line": 2
         }
       ]
@@ -2256,7 +2256,7 @@
           "line": 8
         },
         {
-          "file": "strict-typescript/oxlintrc.json",
+          "file": "code-standards/typescript/oxlintrc.json",
           "line": 7
         }
       ]
@@ -2272,7 +2272,7 @@
           "line": 218
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 384
         }
       ]
@@ -2288,7 +2288,7 @@
           "line": 350
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 258
         }
       ]
@@ -2304,7 +2304,7 @@
           "line": 257
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 420
         }
       ]
@@ -2320,7 +2320,7 @@
           "line": 357
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 262
         }
       ]
@@ -2336,7 +2336,7 @@
           "line": 366
         },
         {
-          "file": "strict-typescript/src/index.ts",
+          "file": "code-standards/typescript/src/index.ts",
           "line": 268
         }
       ]
@@ -2348,7 +2348,7 @@
       "title": "tsconfig esModuleInterop",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 10
         }
       ]
@@ -2360,7 +2360,7 @@
       "title": "tsconfig forceConsistentCasingInFileNames",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 11
         }
       ]
@@ -2384,7 +2384,7 @@
       "title": "tsconfig isolatedModules",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/strictest.json",
+          "file": "code-standards/typescript/tsconfig/strictest.json",
           "line": 8
         }
       ]
@@ -2396,7 +2396,7 @@
       "title": "tsconfig noFallthroughCasesInSwitch",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/strictest.json",
+          "file": "code-standards/typescript/tsconfig/strictest.json",
           "line": 6
         }
       ]
@@ -2408,7 +2408,7 @@
       "title": "tsconfig noImplicitOverride",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/strictest.json",
+          "file": "code-standards/typescript/tsconfig/strictest.json",
           "line": 5
         }
       ]
@@ -2420,7 +2420,7 @@
       "title": "tsconfig noImplicitThis",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 6
         }
       ]
@@ -2432,7 +2432,7 @@
       "title": "tsconfig noPropertyAccessFromIndexSignature",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/strictest.json",
+          "file": "code-standards/typescript/tsconfig/strictest.json",
           "line": 7
         }
       ]
@@ -2448,7 +2448,7 @@
           "line": 7
         },
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 5
         }
       ]
@@ -2460,7 +2460,7 @@
       "title": "tsconfig resolveJsonModule",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 12
         }
       ]
@@ -2472,7 +2472,7 @@
       "title": "tsconfig skipLibCheck",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 13
         }
       ]
@@ -2484,7 +2484,7 @@
       "title": "tsconfig strict",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 4
         }
       ]
@@ -2496,7 +2496,7 @@
       "title": "tsconfig useDefineForClassFields",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 9
         }
       ]
@@ -2508,7 +2508,7 @@
       "title": "tsconfig verbatimModuleSyntax",
       "sources": [
         {
-          "file": "strict-typescript/tsconfig/base.json",
+          "file": "code-standards/typescript/tsconfig/base.json",
           "line": 7
         }
       ]
@@ -2636,7 +2636,7 @@
           "line": 2
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 2
         }
       ]
@@ -2652,7 +2652,7 @@
           "line": 7
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 7
         }
       ]
@@ -2672,7 +2672,7 @@
           "line": 11
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 3
         }
       ]
@@ -2692,7 +2692,7 @@
           "line": 10
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 4
         }
       ]
@@ -2708,7 +2708,7 @@
           "line": 5
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 5
         }
       ]
@@ -2728,7 +2728,7 @@
           "line": 12
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 8
         }
       ]
@@ -2744,7 +2744,7 @@
           "line": 6
         },
         {
-          "file": "strict-typescript/.editorconfig",
+          "file": "code-standards/typescript/.editorconfig",
           "line": 6
         }
       ]

@@ -19,7 +19,7 @@ import { noSingleLetterIdent } from './rules/no-single-letter-ident.js';
 import { noUnknownCast } from './rules/no-unknown-cast.js';
 import { trailingArrowArgument } from './rules/trailing-arrow-argument.js';
 
-const docsBase = 'https://github.com/NoMercy-Entertainment/strict-typescript/blob/master/docs/rules';
+const docsBase = 'https://github.com/NoMercy-Entertainment/code-standards/blob/master/typescript/docs/rules';
 
 // The rule files stay as ported; the docs link is added here, in one place.
 function documented<Rule extends { meta: object }>(name: string, description: string, rule: Rule) {

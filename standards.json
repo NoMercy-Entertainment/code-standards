@@ -8,7 +8,7 @@
     { "source": "c/.clang-format", "target": ".clang-format", "languages": ["c"], "mode": "identical" },
     { "source": "c/.clang-tidy", "target": ".clang-tidy", "languages": ["c"], "mode": "identical" },
     { "source": "shell/.shellcheckrc", "target": ".shellcheckrc", "languages": ["shell"], "mode": "identical" },
-    { "source": "ts/standard.json", "target": "package.json", "languages": ["typescript"], "mode": "package-dependency" }
+    { "source": "typescript/package.json", "target": "package.json", "languages": ["typescript"], "mode": "package-dependency" }
   ],
   "languageExtensions": {
     "csharp": [".cs"],

@@ -62,7 +62,7 @@ function checkPackageDependency(standardText, targetFile, target) {
     return [`${target}: missing`];
   }
 
-  const { package: required } = JSON.parse(standardText);
+  const { name: required } = JSON.parse(standardText);
   const manifest = JSON.parse(readText(targetFile));
   const dependencies = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies };
 

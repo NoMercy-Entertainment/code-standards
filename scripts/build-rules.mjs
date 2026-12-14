@@ -64,7 +64,37 @@ function deriveSettings(rule) {
     return [{ file: 'kotlin/detekt.yml', contains: `  ${tail}:` }];
   }
 
-  return /^ts\./.test(id) ? [{ file: 'ts/standard.json', contains: `"${id}"` }] : [];
+  return /^ts\./.test(id) ? deriveTypescriptSettings(id) : [];
+}
+
+const typescriptSettings = {
+  'ts.jscpd.duplicates': { file: 'typescript/jscpd.json', contains: '"minTokens"' },
+  'ts.oxlint.correctness': { file: 'typescript/oxlintrc.json', contains: '"correctness"' },
+  'ts.cspell.american-english': { file: 'typescript/cspell.json', contains: '"language": "en-US"' },
+  'ts.stylistic-preset': { file: 'typescript/src/index.ts', contains: 'configs.customize(' },
+};
+
+function deriveTypescriptSettings(id) {
+  const fixed = typescriptSettings[id];
+  const name = id.split('.').slice(2).join('.');
+
+  if (fixed !== undefined) {
+    return [fixed];
+  }
+
+  if (id.startsWith('ts.custom.')) {
+    return [{ file: 'typescript/src/plugin.ts', contains: `'${name}':` }];
+  }
+
+  if (id.startsWith('ts.eslint.')) {
+    return [{ file: 'typescript/src/index.ts', contains: `'${name}'` }];
+  }
+
+  if (id.startsWith('ts.tsconfig.')) {
+    return ['base', 'strictest'].map((preset) => ({ file: `typescript/tsconfig/${preset}.json`, contains: `"${name}"`, optional: true }));
+  }
+
+  return id.startsWith('ts.syntax.') ? [{ file: 'typescript/src/index.ts', contains: 'restrictedSyntax' }] : [];
 }
 
 function deriveEnforcement(rule) {
@@ -112,15 +142,26 @@ function describe(root, id, entry, errors) {
 
   const lines = [];
 
+  const optionalErrors = [];
+  let optionalFound = false;
+
   for (const setting of entry.settings ?? []) {
     const result = resolveSetting(root, setting);
 
     if (result.error === undefined) {
       lines.push(result.line);
+      optionalFound = optionalFound || setting.optional === true;
+    }
+    else if (setting.optional === true) {
+      optionalErrors.push(`${id}: ${result.error}`);
     }
     else {
       errors.push(`${id}: ${result.error}`);
     }
+  }
+
+  if (!optionalFound) {
+    errors.push(...optionalErrors.slice(0, 1));
   }
 
   const partial = entry.partial === undefined ? '' : ` (partly: ${entry.partial})`;

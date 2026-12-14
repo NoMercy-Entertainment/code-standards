@@ -1,3 +1,4 @@
+typescript/dist/
 node_modules/
 *.log
 .code-standards/

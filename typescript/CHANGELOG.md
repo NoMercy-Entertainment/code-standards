@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- The package moved into the code-standards repo (`typescript/`) with its history. The npm name and every export are unchanged.
+- Docs links in the rule metadata point to the new home.
+
 ## 0.1.1
 
 - Generated files are also exempt from the Vue template, restricted-syntax and hygiene rules.

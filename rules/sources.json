@@ -42,17 +42,17 @@
       ]
     },
     {
-      "id": "strict-typescript",
-      "root": "${STRICT_TYPESCRIPT}",
+      "id": "code-standards",
+      "root": "${CODE_STANDARDS}",
       "files": [
-        { "path": ".editorconfig", "kind": "editorconfig" },
-        { "path": "src/index.ts", "kind": "eslint" },
-        { "path": "src/plugin.ts", "kind": "strict-plugin" },
-        { "path": "tsconfig/base.json", "kind": "tsconfig" },
-        { "path": "tsconfig/strictest.json", "kind": "tsconfig" },
-        { "path": "oxlintrc.json", "kind": "oxlint" },
-        { "path": "jscpd.json", "kind": "jscpd" },
-        { "path": "cspell.json", "kind": "cspell" }
+        { "path": "typescript/.editorconfig", "kind": "editorconfig" },
+        { "path": "typescript/src/index.ts", "kind": "eslint" },
+        { "path": "typescript/src/plugin.ts", "kind": "strict-plugin" },
+        { "path": "typescript/tsconfig/base.json", "kind": "tsconfig" },
+        { "path": "typescript/tsconfig/strictest.json", "kind": "tsconfig" },
+        { "path": "typescript/oxlintrc.json", "kind": "oxlint" },
+        { "path": "typescript/jscpd.json", "kind": "jscpd" },
+        { "path": "typescript/cspell.json", "kind": "cspell" }
       ]
     }
   ]

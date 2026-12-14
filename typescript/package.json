@@ -1,17 +1,18 @@
 {
   "name": "@nomercy-entertainment/strict-typescript",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "One import for the NoMercy strict TypeScript rules: an ESLint flat config, custom rules, tsconfig presets and an editorconfig.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "NoMercy Entertainment",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NoMercy-Entertainment/strict-typescript.git"
+    "url": "git+https://github.com/NoMercy-Entertainment/code-standards.git",
+    "directory": "typescript"
   },
-  "homepage": "https://github.com/NoMercy-Entertainment/strict-typescript#readme",
+  "homepage": "https://github.com/NoMercy-Entertainment/code-standards/tree/master/typescript#readme",
   "bugs": {
-    "url": "https://github.com/NoMercy-Entertainment/strict-typescript/issues"
+    "url": "https://github.com/NoMercy-Entertainment/code-standards/issues"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
