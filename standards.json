@@ -8,6 +8,7 @@
 		{ "source": "c/.clang-format", "target": ".clang-format", "languages": ["c"], "mode": "identical" },
 		{ "source": "c/.clang-tidy", "target": ".clang-tidy", "languages": ["c"], "mode": "identical" },
 		{ "source": "shell/.shellcheckrc", "target": ".shellcheckrc", "languages": ["shell"], "mode": "identical" },
+		{ "source": "php/pint.json", "target": "pint.json", "languages": ["php"], "mode": "identical" },
 		{ "source": "typescript/package.json", "target": "package.json", "languages": ["typescript"], "mode": "package-dependency" }
 	],
 	"languageExtensions": {
@@ -15,7 +16,8 @@
 		"kotlin": [".kt", ".kts"],
 		"c": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"],
 		"shell": [".sh", ".bash"],
+		"php": [".php"],
 		"typescript": [".ts", ".tsx", ".mts", ".cts", ".vue"]
 	},
-	"ignoreDirs": [".git", "node_modules", "bin", "obj", "build", "dist", ".gradle", ".idea", "Pods"]
+	"ignoreDirs": [".git", "node_modules", "bin", "obj", "build", "dist", ".gradle", ".idea", "Pods", "vendor"]
 }

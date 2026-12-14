@@ -206,7 +206,7 @@ A source is `<repo>/<file>:<line>`. A rule found in several files lists each one
 
 ## Rules added by this repo
 
-23 rules for the languages and gates the sources do not cover.
+28 rules for the languages and gates the sources do not cover.
 The source column says why each one exists.
 
 | Id | Language | Enforced by | Setting | Source |
@@ -220,7 +220,7 @@ The source column says why each one exists.
 | `kotlin.ktlint-max-line-length` | kotlin | ktlint | `[*.{kt,kts}] max_line_length = 120` | new: Kotlin lines run longer than the 100 columns of TypeScript |
 | `kotlin.ktlint-trailing-commas` | kotlin | ktlint | `[*.{kt,kts}] ij_kotlin_allow_trailing_comma = true` | new: matches the trailing commas the TypeScript preset requires |
 | `kotlin.ktlint-composable-names` | kotlin | ktlint | `[*.{kt,kts}] ktlint_function_naming_ignore_when_annotated_with = Composable` | mirrors the Composable exemption of detekt FunctionNaming (nomercy-player-kmp config/detekt/detekt.yml:146) |
-| `kotlin.ktlint-gate` | kotlin | ktlint in lint.yml | `./ktlint "**/*.kt" "**/*.kts" "!**/build/**"` | gate for the Kotlin layout rules |
+| `kotlin.ktlint-gate` | kotlin | ktlint in lint.yml | `"$RUNNER_TEMP/ktlint" "**/*.kt" "**/*.kts" "!**/build/**"` | gate for the Kotlin layout rules |
 | `kotlin.detekt-gate` | kotlin | detekt in lint.yml | `run: $DETEKT_COMMAND` | gate for kotlin/detekt.yml |
 | `c.indent-tab` | c | editorconfig, read by clang-format and IDEs | `[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_style = tab` | decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs |
 | `c.clang-format-tab` | c | clang-format | `UseTab: Always` | decided 2026-12-14: clang-format lays out C and C++ with tabs, display width 4 |
@@ -234,3 +234,8 @@ The source column says why each one exists.
 | `shell.shfmt` | shell | shfmt in lint.yml | `run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -i 0 -d` | new: layout for bash scripts, read from .editorconfig |
 | `typescript.lint-gate` | typescript | npm run lint and npm run typecheck in lint.yml | `npm) npm run lint ;;` | gate for the strict-typescript rules; the repo's own scripts run the package |
 | `all.standards-drift-check` | all | scripts/check.mjs in lint.yml | `description: Fail when the repo drifts from the standard files (scripts/check.mjs).` | keeps every repo on the standard files unchanged |
+| `php.pint-laravel-preset` | php | Laravel Pint | `"preset": "laravel",` | nomercy-tv/composer.json:60 (laravel/pint ^1.18); nomercy-tv/CLAUDE.md:16 (Laravel Pint for formatting); the repo has no pint.json, so the default laravel preset |
+| `php.indent-tab` | php | editorconfig, read by IDEs (Pint cannot enforce tabs) | `[*] indent_style = tab` | decided 2026-12-14: tabs, display width 4; nomercy-tv/.editorconfig:6-7 had 4 spaces |
+| `php.pint-indentation-off` | php | Laravel Pint | `"indentation_type": false` | decided 2026-12-14: the laravel preset's indentation_type forces 4 spaces, so it is off |
+| `php.pint-gate` | php | pint --test in lint.yml | `"$RUNNER_TEMP/pint/vendor/bin/pint" --test --config pint.json` | gate for the PHP rules: a file Pint would change fails the run |
+| `php.static-analysis` | php | not enforceable by a tool: no source sets a static-analysis level, so none is standardised here | - | nomercy-tv has no PHPStan, Larastan or Psalm config (composer.json:59-65 require-dev lists none; qodana.yaml uses profile qodana.starter) |

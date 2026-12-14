@@ -67,7 +67,7 @@
 		"language": "kotlin",
 		"tool": "ktlint in lint.yml",
 		"origin": "gate for the Kotlin layout rules",
-		"settings": [{ "file": ".github/workflows/lint.yml", "contains": "./ktlint" }]
+		"settings": [{ "file": ".github/workflows/lint.yml", "contains": "$RUNNER_TEMP/ktlint\" \"**/*.kt\"" }]
 	},
 	{
 		"id": "kotlin.detekt-gate",
@@ -166,5 +166,40 @@
 		"tool": "scripts/check.mjs in lint.yml",
 		"origin": "keeps every repo on the standard files unchanged",
 		"settings": [{ "file": ".github/workflows/lint.yml", "contains": "scripts/check.mjs" }]
+	},
+	{
+		"id": "php.pint-laravel-preset",
+		"language": "php",
+		"tool": "Laravel Pint",
+		"origin": "nomercy-tv/composer.json:60 (laravel/pint ^1.18); nomercy-tv/CLAUDE.md:16 (Laravel Pint for formatting); the repo has no pint.json, so the default laravel preset",
+		"settings": [{ "file": "php/pint.json", "contains": "\"preset\": \"laravel\"" }]
+	},
+	{
+		"id": "php.indent-tab",
+		"language": "php",
+		"tool": "editorconfig, read by IDEs (Pint cannot enforce tabs)",
+		"origin": "decided 2026-12-14: tabs, display width 4; nomercy-tv/.editorconfig:6-7 had 4 spaces",
+		"settings": [{ "file": ".editorconfig", "section": "all", "key": "indent_style" }]
+	},
+	{
+		"id": "php.pint-indentation-off",
+		"language": "php",
+		"tool": "Laravel Pint",
+		"origin": "decided 2026-12-14: the laravel preset's indentation_type forces 4 spaces, so it is off",
+		"settings": [{ "file": "php/pint.json", "contains": "\"indentation_type\": false" }]
+	},
+	{
+		"id": "php.pint-gate",
+		"language": "php",
+		"tool": "pint --test in lint.yml",
+		"origin": "gate for the PHP rules: a file Pint would change fails the run",
+		"settings": [{ "file": ".github/workflows/lint.yml", "contains": "--test --config pint.json" }]
+	},
+	{
+		"id": "php.static-analysis",
+		"language": "php",
+		"tool": "none",
+		"origin": "nomercy-tv has no PHPStan, Larastan or Psalm config (composer.json:59-65 require-dev lists none; qodana.yaml uses profile qodana.starter)",
+		"notEnforceable": "no source sets a static-analysis level, so none is standardised here"
 	}
 ]

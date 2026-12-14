@@ -9,7 +9,8 @@ name: lint
 #         csharp: true
 #         typescript: true
 #
-# Inputs: check-standards (default true), csharp, kotlin, typescript, c, shell,
+# Every tool a job downloads goes into $RUNNER_TEMP, so the "working tree is clean" step stays true.
+# Inputs: check-standards (default true), csharp, kotlin, typescript, c, shell, php, php-version,
 # dotnet-solution, dotnet-version, csharpier, detekt-command, node-version, package-manager, standards-ref.
 # Local commands per language are in README.md.
 
@@ -40,6 +41,13 @@ on:
                 description: Run shellcheck and shfmt.
                 type: boolean
                 default: false
+            php:
+                description: Run Laravel Pint in test mode with the standard pint.json.
+                type: boolean
+                default: false
+            php-version:
+                type: string
+                default: '8.4'
             dotnet-solution:
                 description: Solution or project to build and format. Empty means the one in the repo root.
                 type: string
@@ -123,9 +131,9 @@ jobs:
                   java-version: '21'
             - name: ktlint
               run: |
-                  curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint
-                  chmod +x ktlint
-                  ./ktlint "**/*.kt" "**/*.kts" "!**/build/**"
+                  curl -sSL -o "$RUNNER_TEMP/ktlint" https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint
+                  chmod +x "$RUNNER_TEMP/ktlint"
+                  "$RUNNER_TEMP/ktlint" "**/*.kt" "**/*.kts" "!**/build/**"
             - name: detekt
               env:
                   DETEKT_COMMAND: ${{ inputs.detekt-command }}
@@ -200,5 +208,24 @@ jobs:
               run: git ls-files '*.sh' '*.bash' | xargs -r shellcheck
             - name: shfmt
               run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -i 0 -d
+            - name: Working tree is clean
+              run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+
+    php:
+        if: ${{ inputs.php }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - uses: shivammathur/setup-php@2.40.0
+              with:
+                  php-version: ${{ inputs.php-version }}
+                  tools: composer
+            - name: Install Laravel Pint
+              run: |
+                  mkdir -p "$RUNNER_TEMP/pint"
+                  composer require --working-dir="$RUNNER_TEMP/pint" --no-interaction laravel/pint:^1.18
+            - name: Pint
+              run: |
+                  "$RUNNER_TEMP/pint/vendor/bin/pint" --test --config pint.json
             - name: Working tree is clean
               run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }

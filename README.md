@@ -12,7 +12,7 @@ It holds the config files for C#, Kotlin, TypeScript, C and shell, a reusable CI
 | `kotlin/` | `detekt.yml` |
 | `c/` | `.clang-format`, `.clang-tidy` |
 | `shell/` | `.shellcheckrc` |
-| `php/` | planned, no rules yet |
+| `php/` | `pint.json` (Laravel Pint, laravel preset) |
 | `.editorconfig` | the shared editor rules, at the root |
 | `RULES.md` | every rule and how it is enforced |
 | `.github/workflows/lint.yml` | the reusable lint workflow |
@@ -31,6 +31,7 @@ One tab, shown 4 columns wide, in every format that allows tabs (decided 2026-12
 | TypeScript | `typescript/` is the published package `@nomercy-entertainment/strict-typescript` | ESLint, oxlint, jscpd, cspell, tsc |
 | C and C++ | `c/.clang-format`, `c/.clang-tidy` | clang-format, clang-tidy |
 | Shell | `shell/.shellcheckrc`, shfmt keys in `.editorconfig` | shellcheck, shfmt |
+| PHP | `php/pint.json` | Laravel Pint (`pint --test --config pint.json`) |
 
 TypeScript is not copied. The package lives in `typescript/`, and a TypeScript repo depends on it.
 
@@ -95,6 +96,7 @@ Every job ends by failing when the run left a file in the working tree.
 | TypeScript | `npm run lint` and `npm run typecheck` |
 | C and C++ | `clang-format --dry-run --Werror <files>` and `clang-tidy <files>` |
 | Shell | `shellcheck <files>` and `shfmt -i 0 -d <files>` |
+| PHP | `pint --test --config pint.json` |
 
 ## Where each rule came from
 

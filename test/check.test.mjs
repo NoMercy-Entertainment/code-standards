@@ -97,6 +97,22 @@ test('a C# repo may carry repo facts beside the required properties', () => {
 	assert.equal(code, 0, out);
 });
 
+test('a PHP repo with the standard pint.json passes', () => {
+	const files = { '.editorconfig': standardFile('.editorconfig'), 'pint.json': standardFile('php/pint.json'), 'app/User.php': '<?php\n' };
+	const { code, out } = runCheck(makeRepo(files));
+	assert.equal(code, 0, out);
+});
+
+test('a PHP repo without pint.json is named, and one with a changed pint.json too', () => {
+	const base = { '.editorconfig': standardFile('.editorconfig'), 'app/User.php': '<?php\n' };
+	const missing = runCheck(makeRepo(base));
+	assert.equal(missing.code, 1);
+	assert.match(missing.out, /pint\.json: missing/);
+	const changed = runCheck(makeRepo({ ...base, 'pint.json': '{ "preset": "psr12" }\n' }));
+	assert.equal(changed.code, 1);
+	assert.match(changed.out, /pint\.json: differs from the standard/);
+});
+
 test('a Kotlin repo needs the detekt file at config/detekt/detekt.yml', () => {
 	const repo = makeRepo({ '.editorconfig': standardFile('.editorconfig'), 'src/Main.kt': 'fun main() {}\n' });
 	const { code, out } = runCheck(repo);
