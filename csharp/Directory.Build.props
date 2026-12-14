@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Merge these properties into the repo's own Directory.Build.props. scripts/check.mjs
+    fails when one of them is missing or has another value. Repo facts (Version, Authors,
+    PackageProjectUrl) stay in the repo's file.
+  -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- A warning is a build failure, so none creeps back in. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- IDE0xxx code-style rules run inside dotnet build only with this on. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- IDE0005 (unused usings) only fires when the compiler builds a documentation model. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- No XML doc output is wanted, so the missing and malformed doc-comment family stays quiet. -->
+    <NoWarn>$(NoWarn);CS1591;CS1570;CS1571;CS1572;CS1573;CS1574;CS1580;CS1581;CS1584;CS1658;CS1734;CS0419</NoWarn>
+  </PropertyGroup>
+</Project>

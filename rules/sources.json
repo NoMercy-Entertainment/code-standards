@@ -1,0 +1,59 @@
+{
+  "note": "The files the standard was built from. A root is ${NAME} and is given to scripts/extract-rules.mjs with --root NAME=<folder>. The checkouts are named by their repo folder, never by a local path.",
+  "sources": [
+    {
+      "id": "nomnomzbot",
+      "root": "${NOMNOMZBOT}",
+      "files": [
+        { "path": "CLAUDE.md", "kind": "bar", "section": "Code Quality Bar" },
+        { "path": "server/.editorconfig", "kind": "editorconfig" },
+        { "path": "server/Directory.Build.props", "kind": "props" },
+        { "path": "dashboard/.editorconfig", "kind": "editorconfig" },
+        { "path": "dashboard/eslint.config.ts", "kind": "eslint" },
+        { "path": "dashboard/eslint.config.ts", "kind": "eslint-plugin-map" },
+        { "path": "dashboard/tsconfig.app.json", "kind": "tsconfig" },
+        { "path": "dashboard/.oxlintrc.json", "kind": "oxlint" },
+        { "path": "dashboard/.jscpd.json", "kind": "jscpd" }
+      ]
+    },
+    {
+      "id": "nomercy-media-server",
+      "root": "${MEDIA_SERVER}",
+      "files": [
+        { "path": ".editorconfig", "kind": "editorconfig" },
+        { "path": "Directory.Build.props", "kind": "props" },
+        { "path": "src/NoMercy.Analyzers", "kind": "analyzers" }
+      ]
+    },
+    {
+      "id": "arcanum",
+      "root": "${ARCANUM}",
+      "files": [
+        { "path": ".editorconfig", "kind": "editorconfig" },
+        { "path": "Directory.Build.props", "kind": "props" }
+      ]
+    },
+    {
+      "id": "nomercy-player-kmp",
+      "root": "${PLAYER_KMP}",
+      "files": [
+        { "path": ".editorconfig", "kind": "editorconfig" },
+        { "path": "config/detekt/detekt.yml", "kind": "detekt" }
+      ]
+    },
+    {
+      "id": "strict-typescript",
+      "root": "${STRICT_TYPESCRIPT}",
+      "files": [
+        { "path": ".editorconfig", "kind": "editorconfig" },
+        { "path": "src/index.ts", "kind": "eslint" },
+        { "path": "src/plugin.ts", "kind": "strict-plugin" },
+        { "path": "tsconfig/base.json", "kind": "tsconfig" },
+        { "path": "tsconfig/strictest.json", "kind": "tsconfig" },
+        { "path": "oxlintrc.json", "kind": "oxlint" },
+        { "path": "jscpd.json", "kind": "jscpd" },
+        { "path": "cspell.json", "kind": "cspell" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2753 @@
+{
+  "count": 191,
+  "rules": [
+    {
+      "id": "bar.a-test-must-be-able-to-fail-for",
+      "language": "all",
+      "kind": "bar",
+      "title": "A test must be able to fail for the right reason: if the behavior it d",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "id": "bar.dry-strongly-encouraged-not-absolute",
+      "language": "all",
+      "kind": "bar",
+      "title": "DRY — strongly encouraged, not absolute",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "bar.explicit-types-never-var",
+      "language": "all",
+      "kind": "bar",
+      "title": "Explicit types — never `var`",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "id": "bar.format-with-csharpier-before-every-commit",
+      "language": "all",
+      "kind": "bar",
+      "title": "Format with CSharpier before every commit",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "bar.license-header-on-every-source-file-you-create",
+      "language": "all",
+      "kind": "bar",
+      "title": "License header on every source file you create",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "id": "bar.match-the-surrounding-code",
+      "language": "all",
+      "kind": "bar",
+      "title": "Match the surrounding code",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "bar.never-leave-a-temp-file-behind",
+      "language": "all",
+      "kind": "bar",
+      "title": "Never leave a temp file behind",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "id": "bar.no-bloat-yagni",
+      "language": "all",
+      "kind": "bar",
+      "title": "No bloat / YAGNI",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "bar.one-responsibility-per-file-class-and-function",
+      "language": "all",
+      "kind": "bar",
+      "title": "One responsibility per file, class, and function",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "bar.placement-by-responsibility",
+      "language": "all",
+      "kind": "bar",
+      "title": "Placement by responsibility",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "bar.run-the-cleanup-gate-not-just-csharpier",
+      "language": "all",
+      "kind": "bar",
+      "title": "Run the cleanup gate, not just csharpier",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "bar.solid",
+      "language": "all",
+      "kind": "bar",
+      "title": "SOLID",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "bar.surface-smoke-only-tests-are-void",
+      "language": "all",
+      "kind": "bar",
+      "title": "Surface/smoke-only tests are void",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "id": "bar.test-data-shapes-and-the-consequences-of-actions",
+      "language": "all",
+      "kind": "bar",
+      "title": "Test data shapes and the consequences of actions, not the surface",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "id": "bar.think-3-before-writing",
+      "language": "all",
+      "kind": "bar",
+      "title": "Think 3× before writing",
+      "sources": [
+        {
+          "file": "nomnomzbot/CLAUDE.md",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_new_line_before_members_in_object_initializers",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_new_line_before_members_in_object_initializers",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 11
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_preferred_modifier_order",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_preferred_modifier_order",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 12
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_style_implicit_object_creation_when_type_is_apparent",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_style_implicit_object_creation_when_type_is_apparent",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_style_prefer_pattern_matching",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_style_prefer_pattern_matching",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_style_prefer_utf8_string_literals",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_style_prefer_utf8_string_literals",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 13
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_style_var_elsewhere",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_style_var_elsewhere",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 14
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 12
+        },
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_style_var_for_built_in_types",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_style_var_for_built_in_types",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 15
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 13
+        },
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "cs.csharp_style_var_when_type_is_apparent",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option csharp_style_var_when_type_is_apparent",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 16
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 14
+        },
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_collection_initializer",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_collection_initializer",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_parentheses_in_arithmetic_binary_operators",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_parentheses_in_arithmetic_binary_operators",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 75
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_parentheses_in_other_binary_operators",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_parentheses_in_other_binary_operators",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 76
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_parentheses_in_relational_binary_operators",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_parentheses_in_relational_binary_operators",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 77
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_predefined_type_for_locals_parameters_members",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_predefined_type_for_locals_parameters_members",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 78
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_predefined_type_for_member_access",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_predefined_type_for_member_access",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 79
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_prefer_collection_expression",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_prefer_collection_expression",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_qualification_for_event",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_qualification_for_event",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 80
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_qualification_for_field",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_qualification_for_field",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 81
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_qualification_for_method",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_qualification_for_method",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 82
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_qualification_for_property",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_qualification_for_property",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 83
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "cs.dotnet_style_require_accessibility_modifiers",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option dotnet_style_require_accessibility_modifiers",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 84
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "id": "cs.file_header_template",
+      "language": "csharp",
+      "kind": "style",
+      "title": "C# style option file_header_template",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "id": "cs.naming.interfaces_rule",
+      "language": "csharp",
+      "kind": "naming",
+      "title": "Naming rule interfaces_rule",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 17
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "cs.naming.private_constants_rule",
+      "language": "csharp",
+      "kind": "naming",
+      "title": "Naming rule private_constants_rule",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 23
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "cs.naming.private_instance_fields_rule",
+      "language": "csharp",
+      "kind": "naming",
+      "title": "Naming rule private_instance_fields_rule",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 29
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "cs.naming.private_static_fields_rule",
+      "language": "csharp",
+      "kind": "naming",
+      "title": "Naming rule private_static_fields_rule",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 35
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "cs.naming.private_static_readonly_rule",
+      "language": "csharp",
+      "kind": "naming",
+      "title": "Naming rule private_static_readonly_rule",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 41
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "cs.resharper-highlights",
+      "language": "csharp",
+      "kind": "ide-highlight",
+      "title": "ReSharper IDE highlight severities (33 keys)",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 87
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "diag.CB001",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of CB001",
+      "sources": [
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 94
+        },
+        {
+          "file": "nomercy-media-server/src/NoMercy.Analyzers/DiagnosticIds.cs",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0005",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0005",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 144
+        },
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0005@**/Migrations/*.cs",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0005 in **/Migrations/*.cs",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0008",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0008",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0028",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0028",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0073",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0073",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0078",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0078",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0080",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0080",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0083",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0083",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0090",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0090",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0300",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0300",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0301",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0301",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0305",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0305",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "diag.IDE0370",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of IDE0370",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "diag.NA0001",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of NA0001",
+      "sources": [
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 95
+        },
+        {
+          "file": "nomercy-media-server/src/NoMercy.Analyzers/DiagnosticIds.cs",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "diag.NMS001",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of NMS001",
+      "sources": [
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 105
+        },
+        {
+          "file": "nomercy-media-server/src/NoMercy.Analyzers/PathCombineAnalyzer.cs",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "diag.NMS001@src/NoMercy.Storage/**.cs",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of NMS001 in src/NoMercy.Storage/**.cs",
+      "sources": [
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "id": "diag.NMS002",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of NMS002",
+      "sources": [
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 106
+        },
+        {
+          "file": "nomercy-media-server/src/NoMercy.Analyzers/PathDecompositionAnalyzer.cs",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "diag.NMS002@src/NoMercy.Storage/**.cs",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of NMS002 in src/NoMercy.Storage/**.cs",
+      "sources": [
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "id": "diag.NMS003",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Analyzer diagnostic NMS003",
+      "sources": [
+        {
+          "file": "nomercy-media-server/src/NoMercy.Analyzers/HostedServiceCancellationFilterAnalyzer.cs",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "diag.SYSLIB1045",
+      "language": "csharp",
+      "kind": "diagnostic",
+      "title": "Severity of SYSLIB1045",
+      "sources": [
+        {
+          "file": "arcanum/.editorconfig",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.build.excludeCorrectable",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt build.excludeCorrectable",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.build.maxIssues",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt build.maxIssues",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.comments.AbsentOrWrongFileLicense",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt comments.AbsentOrWrongFileLicense",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.CognitiveComplexMethod",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.CognitiveComplexMethod",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.ComplexCondition",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.ComplexCondition",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.ComplexInterface",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.ComplexInterface",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.CyclomaticComplexMethod",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.CyclomaticComplexMethod",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.LabeledExpression",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.LabeledExpression",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.LargeClass",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.LargeClass",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.LongMethod",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.LongMethod",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.LongParameterList",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.LongParameterList",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.MethodOverloading",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.MethodOverloading",
+      "state": "off",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.NestedBlockDepth",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.NestedBlockDepth",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.StringLiteralDuplication",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.StringLiteralDuplication",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.complexity.TooManyFunctions",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt complexity.TooManyFunctions",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.config.validation",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt config.validation",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.config.warningsAsErrors",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt config.warningsAsErrors",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.coroutines.GlobalCoroutineUsage",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt coroutines.GlobalCoroutineUsage",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.coroutines.RedundantSuspendModifier",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt coroutines.RedundantSuspendModifier",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.coroutines.SleepInsteadOfDelay",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt coroutines.SleepInsteadOfDelay",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.coroutines.SuspendFunWithFlowReturnType",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt coroutines.SuspendFunWithFlowReturnType",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.exceptions.PrintStackTrace",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt exceptions.PrintStackTrace",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.exceptions.ReturnFromFinally",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt exceptions.ReturnFromFinally",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.exceptions.SwallowedException",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt exceptions.SwallowedException",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.exceptions.ThrowingExceptionsWithoutMessageOrCause",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt exceptions.ThrowingExceptionsWithoutMessageOrCause",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.exceptions.TooGenericExceptionCaught",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt exceptions.TooGenericExceptionCaught",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.naming.ClassNaming",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt naming.ClassNaming",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.naming.ForbiddenClassName",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt naming.ForbiddenClassName",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.naming.FunctionNaming",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt naming.FunctionNaming",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.naming.VariableNaming",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt naming.VariableNaming",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.potential-bugs.CastToNullableType",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt potential-bugs.CastToNullableType",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.potential-bugs.ExplicitGarbageCollectionCall",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt potential-bugs.ExplicitGarbageCollectionCall",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.potential-bugs.IgnoredReturnValue",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt potential-bugs.IgnoredReturnValue",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.potential-bugs.LateinitUsage",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt potential-bugs.LateinitUsage",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.potential-bugs.UnsafeCallOnNullableType",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt potential-bugs.UnsafeCallOnNullableType",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.potential-bugs.UnsafeCast",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt potential-bugs.UnsafeCast",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.ForbiddenComment",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.ForbiddenComment",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 175
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.MagicNumber",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.MagicNumber",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.ReturnCount",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.ReturnCount",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.ThrowsCount",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.ThrowsCount",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.UnusedParameter",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.UnusedParameter",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.UnusedPrivateClass",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.UnusedPrivateClass",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 167
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.UnusedPrivateMember",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.UnusedPrivateMember",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "id": "kt.detekt.style.UnusedPrivateProperty",
+      "language": "kotlin",
+      "kind": "detekt",
+      "title": "detekt style.UnusedPrivateProperty",
+      "state": "on",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/config/detekt/detekt.yml",
+          "line": 171
+        }
+      ]
+    },
+    {
+      "id": "props.analyzer-companion",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "Analyzer project shipped as a companion to every project",
+      "sources": [
+        {
+          "file": "nomercy-media-server/Directory.Build.props",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "id": "props.CentralPackageTransitivePinningEnabled",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property CentralPackageTransitivePinningEnabled",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "props.EnforceCodeStyleInBuild",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property EnforceCodeStyleInBuild",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "props.GenerateDocumentationFile",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property GenerateDocumentationFile",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "props.ImplicitUsings",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property ImplicitUsings",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 9
+        },
+        {
+          "file": "arcanum/Directory.Build.props",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "props.LangVersion",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property LangVersion",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "props.ManagePackageVersionsCentrally",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property ManagePackageVersionsCentrally",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 11
+        },
+        {
+          "file": "arcanum/Directory.Build.props",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "props.NoWarn",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property NoWarn",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 26
+        },
+        {
+          "file": "nomercy-media-server/Directory.Build.props",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "props.Nullable",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property Nullable",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 10
+        },
+        {
+          "file": "arcanum/Directory.Build.props",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "props.TargetFramework",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property TargetFramework",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 8
+        },
+        {
+          "file": "nomercy-media-server/Directory.Build.props",
+          "line": 3
+        },
+        {
+          "file": "arcanum/Directory.Build.props",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "props.TreatWarningsAsErrors",
+      "language": "csharp",
+      "kind": "msbuild",
+      "title": "MSBuild property TreatWarningsAsErrors",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/Directory.Build.props",
+          "line": 16
+        },
+        {
+          "file": "nomercy-media-server/Directory.Build.props",
+          "line": 7
+        },
+        {
+          "file": "arcanum/Directory.Build.props",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "ts.cspell.american-english",
+      "language": "typescript",
+      "kind": "cspell",
+      "title": "American English spelling",
+      "sources": [
+        {
+          "file": "strict-typescript/cspell.json",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.arrow-ternary-body",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule arrow-ternary-body",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 332
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 548
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.body-shape",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule body-shape",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 333
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 549
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.generic-over-annotation",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule generic-over-annotation",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 201
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 367
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.max-call-nesting",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule max-call-nesting",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 335
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 551
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.members-per-line",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule members-per-line",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 336
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 552
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.no-compat-vocab",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule no-compat-vocab",
+      "sources": [
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 578
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.no-history-comments",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule no-history-comments",
+      "sources": [
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 575
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.no-object-literal-cast",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule no-object-literal-cast",
+      "sources": [
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 576
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.no-redundant-type-annotation",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule no-redundant-type-annotation",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 200
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 366
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.no-single-letter-ident",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule no-single-letter-ident",
+      "sources": [
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 574
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.no-unknown-cast",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule no-unknown-cast",
+      "sources": [
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 577
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "ts.custom.trailing-arrow-argument",
+      "language": "typescript",
+      "kind": "custom-rule",
+      "title": "Custom rule trailing-arrow-argument",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 334
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 550
+        },
+        {
+          "file": "strict-typescript/src/plugin.ts",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@intlify/vue-i18n/no-duplicate-keys-in-locale",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @intlify/vue-i18n/no-duplicate-keys-in-locale",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 117
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 189
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@intlify/vue-i18n/no-missing-keys",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @intlify/vue-i18n/no-missing-keys",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 93
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@intlify/vue-i18n/no-raw-text",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @intlify/vue-i18n/no-raw-text",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 94
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@intlify/vue-i18n/no-v-html",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @intlify/vue-i18n/no-v-html",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 95
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@stylistic/indent",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @stylistic/indent",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 331
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 547
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@stylistic/max-len",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @stylistic/max-len",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 231
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 395
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@stylistic/multiline-ternary",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @stylistic/multiline-ternary",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 325
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 541
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@stylistic/operator-linebreak",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @stylistic/operator-linebreak",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 326
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 542
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@stylistic/padding-line-between-statements",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @stylistic/padding-line-between-statements",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 291
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 454
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.@typescript-eslint/no-deprecated",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint @typescript-eslint/no-deprecated",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 203
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 368
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.better-tailwindcss/enforce-canonical-classes",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint better-tailwindcss/enforce-canonical-classes",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 132
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 647
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.better-tailwindcss/no-unnecessary-whitespace",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint better-tailwindcss/no-unnecessary-whitespace",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 134
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 649
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.no-nested-ternary",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint no-nested-ternary",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 230
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 394
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.no-restricted-imports",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint no-restricted-imports",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 157
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 230
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.unused-imports/no-unused-imports",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint unused-imports/no-unused-imports",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 180
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 334
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.unused-imports/no-unused-vars",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint unused-imports/no-unused-vars",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 181
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 335
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/html-closing-bracket-newline",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/html-closing-bracket-newline",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 263
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 426
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/html-closing-bracket-spacing",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/html-closing-bracket-spacing",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 264
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 427
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/html-indent",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/html-indent",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 261
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 424
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/html-quotes",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/html-quotes",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 262
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 425
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/max-attributes-per-line",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/max-attributes-per-line",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 267
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 430
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/max-len",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/max-len",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 268
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 431
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/mustache-interpolation-spacing",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/mustache-interpolation-spacing",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 265
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 428
+        }
+      ]
+    },
+    {
+      "id": "ts.eslint.vue/no-multi-spaces",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "ESLint vue/no-multi-spaces",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 266
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 429
+        }
+      ]
+    },
+    {
+      "id": "ts.jscpd.duplicates",
+      "language": "typescript",
+      "kind": "jscpd",
+      "title": "Duplicate code stays under the jscpd threshold",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.jscpd.json",
+          "line": 3
+        },
+        {
+          "file": "strict-typescript/jscpd.json",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ts.oxlint.correctness",
+      "language": "typescript",
+      "kind": "oxlint",
+      "title": "oxlint correctness category is an error",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.oxlintrc.json",
+          "line": 8
+        },
+        {
+          "file": "strict-typescript/oxlintrc.json",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "ts.stylistic-preset",
+      "language": "typescript",
+      "kind": "eslint",
+      "title": "Stylistic preset: 2 spaces, single quotes, semicolons, trailing commas",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 218
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 384
+        }
+      ]
+    },
+    {
+      "id": "ts.syntax.join-lists-with-merge-a-b",
+      "language": "typescript",
+      "kind": "restricted-syntax",
+      "title": "Join lists with merge(a, b) from @/lib/array.",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 350
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 258
+        }
+      ]
+    },
+    {
+      "id": "ts.syntax.name-a-ternary-chain-move",
+      "language": "typescript",
+      "kind": "restricted-syntax",
+      "title": "Name a ternary chain: move it to a computed or a function in the script.",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 257
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 420
+        }
+      ]
+    },
+    {
+      "id": "ts.syntax.narrow-the-value-with-oneof-keysof-table",
+      "language": "typescript",
+      "kind": "restricted-syntax",
+      "title": "Narrow the value with oneOf(keysOf(TABLE), value) from @/lib/array instead of casting to keyof.",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 357
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "id": "ts.syntax.type-the-real-shape-unknown",
+      "language": "typescript",
+      "kind": "restricted-syntax",
+      "title": "Type the real shape. unknown is only for an input that must accept everything (catch variable, type guard).",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/eslint.config.ts",
+          "line": 366
+        },
+        {
+          "file": "strict-typescript/src/index.ts",
+          "line": 268
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.esModuleInterop",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig esModuleInterop",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.forceConsistentCasingInFileNames",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig forceConsistentCasingInFileNames",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.incremental",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig incremental",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/tsconfig.app.json",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.isolatedModules",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig isolatedModules",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/strictest.json",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.noFallthroughCasesInSwitch",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig noFallthroughCasesInSwitch",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/strictest.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.noImplicitOverride",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig noImplicitOverride",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/strictest.json",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.noImplicitThis",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig noImplicitThis",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.noPropertyAccessFromIndexSignature",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig noPropertyAccessFromIndexSignature",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/strictest.json",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.noUncheckedIndexedAccess",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig noUncheckedIndexedAccess",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/tsconfig.app.json",
+          "line": 7
+        },
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.resolveJsonModule",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig resolveJsonModule",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.skipLibCheck",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig skipLibCheck",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.strict",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig strict",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.useDefineForClassFields",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig useDefineForClassFields",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "ts.tsconfig.verbatimModuleSyntax",
+      "language": "typescript",
+      "kind": "tsconfig",
+      "title": "tsconfig verbatimModuleSyntax",
+      "sources": [
+        {
+          "file": "strict-typescript/tsconfig/base.json",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "ws.all.charset",
+      "language": "all",
+      "kind": "whitespace",
+      "title": "charset for all files",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "ws.all.end_of_line",
+      "language": "all",
+      "kind": "whitespace",
+      "title": "end_of_line for all files",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 8
+        },
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "ws.all.insert_final_newline",
+      "language": "all",
+      "kind": "whitespace",
+      "title": "insert_final_newline for all files",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "ws.all.trim_trailing_whitespace",
+      "language": "all",
+      "kind": "whitespace",
+      "title": "trim_trailing_whitespace for all files",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "ws.csharp.indent_size",
+      "language": "csharp",
+      "kind": "whitespace",
+      "title": "indent_size for csharp files",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 4
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "ws.csharp.indent_style",
+      "language": "csharp",
+      "kind": "whitespace",
+      "title": "indent_style for csharp files",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 3
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ws.csharp.tab_width",
+      "language": "csharp",
+      "kind": "whitespace",
+      "title": "tab_width for csharp files",
+      "sources": [
+        {
+          "file": "nomnomzbot/server/.editorconfig",
+          "line": 5
+        },
+        {
+          "file": "nomercy-media-server/.editorconfig",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "ws.markdown.trim_trailing_whitespace",
+      "language": "markdown",
+      "kind": "whitespace",
+      "title": "trim_trailing_whitespace for markdown files",
+      "sources": [
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.charset",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "charset for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 2
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.end_of_line",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "end_of_line for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 7
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.indent_size",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "indent_size for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 3
+        },
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 11
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.indent_style",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "indent_style for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 4
+        },
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 10
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.insert_final_newline",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "insert_final_newline for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 5
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.max_line_length",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "max_line_length for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 8
+        },
+        {
+          "file": "nomercy-player-kmp/.editorconfig",
+          "line": 12
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "ws.typescript.trim_trailing_whitespace",
+      "language": "typescript",
+      "kind": "whitespace",
+      "title": "trim_trailing_whitespace for typescript files",
+      "sources": [
+        {
+          "file": "nomnomzbot/dashboard/.editorconfig",
+          "line": 6
+        },
+        {
+          "file": "strict-typescript/.editorconfig",
+          "line": 6
+        }
+      ]
+    }
+  ]
+}

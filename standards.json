@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "files": [
+    { "source": ".editorconfig", "target": ".editorconfig", "languages": ["*"], "mode": "identical" },
+    { "source": "csharp/.globalconfig", "target": ".globalconfig", "languages": ["csharp"], "mode": "identical" },
+    { "source": "csharp/Directory.Build.props", "target": "Directory.Build.props", "languages": ["csharp"], "mode": "msbuild-properties" },
+    { "source": "kotlin/detekt.yml", "target": "config/detekt/detekt.yml", "languages": ["kotlin"], "mode": "identical" },
+    { "source": "c/.clang-format", "target": ".clang-format", "languages": ["c"], "mode": "identical" },
+    { "source": "c/.clang-tidy", "target": ".clang-tidy", "languages": ["c"], "mode": "identical" },
+    { "source": "shell/.shellcheckrc", "target": ".shellcheckrc", "languages": ["shell"], "mode": "identical" },
+    { "source": "ts/standard.json", "target": "package.json", "languages": ["typescript"], "mode": "package-dependency" }
+  ],
+  "languageExtensions": {
+    "csharp": [".cs"],
+    "kotlin": [".kt", ".kts"],
+    "c": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"],
+    "shell": [".sh", ".bash"],
+    "typescript": [".ts", ".tsx", ".mts", ".cts", ".vue"]
+  },
+  "ignoreDirs": [".git", "node_modules", "bin", "obj", "build", "dist", ".gradle", ".idea", "Pods"]
+}

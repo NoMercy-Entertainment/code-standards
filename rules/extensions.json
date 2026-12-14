@@ -1,0 +1,163 @@
+[
+  {
+    "id": "csharp.file-scoped-namespaces",
+    "language": "csharp",
+    "tool": "Roslyn IDE0161",
+    "origin": "part of the Code Quality Bar bullet \"Match the surrounding code\"",
+    "settings": [{ "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0161.severity = error" }]
+  },
+  {
+    "id": "csharp.build-enforces-style",
+    "language": "csharp",
+    "tool": "dotnet build in lint.yml",
+    "origin": "gate for the C# rules: EnforceCodeStyleInBuild makes the build report them",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "dotnet build $SOLUTION" }]
+  },
+  {
+    "id": "csharp.format-gate",
+    "language": "csharp",
+    "tool": "dotnet format in lint.yml",
+    "origin": "gate for the C# rules: a file that needs a fix fails the run",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "dotnet format whitespace" }]
+  },
+  {
+    "id": "kotlin.indent-4",
+    "language": "kotlin",
+    "tool": "editorconfig, read by ktlint",
+    "origin": "no source states it; observed in the player-kmp sources (ContractFixture.kt:34)",
+    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "indent_size" }]
+  },
+  {
+    "id": "kotlin.ktlint-official-style",
+    "language": "kotlin",
+    "tool": "ktlint",
+    "origin": "new: the sources carry detekt only; ktlint adds layout",
+    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "ktlint_code_style" }]
+  },
+  {
+    "id": "kotlin.ktlint-max-line-length",
+    "language": "kotlin",
+    "tool": "ktlint",
+    "origin": "new: Kotlin lines run longer than the 100 columns of TypeScript",
+    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "max_line_length" }]
+  },
+  {
+    "id": "kotlin.ktlint-trailing-commas",
+    "language": "kotlin",
+    "tool": "ktlint",
+    "origin": "new: matches the trailing commas the TypeScript preset requires",
+    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "ij_kotlin_allow_trailing_comma" }]
+  },
+  {
+    "id": "kotlin.ktlint-composable-names",
+    "language": "kotlin",
+    "tool": "ktlint",
+    "origin": "mirrors the Composable exemption of detekt FunctionNaming (nomercy-player-kmp config/detekt/detekt.yml:146)",
+    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "ktlint_function_naming_ignore_when_annotated_with" }]
+  },
+  {
+    "id": "kotlin.ktlint-gate",
+    "language": "kotlin",
+    "tool": "ktlint in lint.yml",
+    "origin": "gate for the Kotlin layout rules",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "./ktlint" }]
+  },
+  {
+    "id": "kotlin.detekt-gate",
+    "language": "kotlin",
+    "tool": "detekt in lint.yml",
+    "origin": "gate for kotlin/detekt.yml",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "$DETEKT_COMMAND" }]
+  },
+  {
+    "id": "c.indent-4",
+    "language": "c",
+    "tool": "editorconfig, read by clang-format and IDEs",
+    "origin": "the C and C++ extensions sit in the 4-space glob of nomercy-media-server .editorconfig:1-4",
+    "settings": [{ "file": ".editorconfig", "section": "c", "key": "indent_size" }]
+  },
+  {
+    "id": "c.clang-format-indent",
+    "language": "c",
+    "tool": "clang-format",
+    "origin": "new: layout for C and C++ in the same 4 spaces as C#",
+    "settings": [{ "file": "c/.clang-format", "contains": "IndentWidth: 4" }]
+  },
+  {
+    "id": "c.clang-format-column-limit",
+    "language": "c",
+    "tool": "clang-format",
+    "origin": "new: the same 100 columns as TypeScript",
+    "settings": [{ "file": "c/.clang-format", "contains": "ColumnLimit: 100" }]
+  },
+  {
+    "id": "c.clang-tidy-checks",
+    "language": "c",
+    "tool": "clang-tidy",
+    "origin": "new: bug-prone and performance checks, warnings are errors",
+    "settings": [
+      { "file": "c/.clang-tidy", "contains": "bugprone-*" },
+      { "file": "c/.clang-tidy", "contains": "WarningsAsErrors: '*'" }
+    ]
+  },
+  {
+    "id": "c.clang-tidy-size-limits",
+    "language": "c",
+    "tool": "clang-tidy readability-function-size",
+    "origin": "mirrors detekt LongMethod 40, LongParameterList 5 and NestedBlockDepth 3 (nomercy-player-kmp config/detekt/detekt.yml:44-57)",
+    "settings": [
+      { "file": "c/.clang-tidy", "contains": "readability-function-size.LineThreshold" },
+      { "file": "c/.clang-tidy", "contains": "readability-function-size.ParameterThreshold" },
+      { "file": "c/.clang-tidy", "contains": "readability-function-size.NestingThreshold" }
+    ]
+  },
+  {
+    "id": "c.gate",
+    "language": "c",
+    "tool": "clang-format and clang-tidy in lint.yml",
+    "origin": "gate for the C rules",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "clang-format --dry-run --Werror" }]
+  },
+  {
+    "id": "shell.indent-2",
+    "language": "shell",
+    "tool": "editorconfig, read by shfmt",
+    "origin": "no source states it; the same 2 spaces as YAML and TypeScript",
+    "settings": [{ "file": ".editorconfig", "section": "shell", "key": "indent_size" }]
+  },
+  {
+    "id": "shell.shellcheck",
+    "language": "shell",
+    "tool": "shellcheck",
+    "origin": "new: static checks for bash scripts",
+    "settings": [{ "file": "shell/.shellcheckrc", "contains": "shell=bash" }]
+  },
+  {
+    "id": "shell.shellcheck-optional-checks",
+    "language": "shell",
+    "tool": "shellcheck",
+    "origin": "new: the optional checks that catch unquoted and unassigned variables",
+    "settings": [{ "file": "shell/.shellcheckrc", "contains": "enable=require-double-brackets" }]
+  },
+  {
+    "id": "shell.shfmt",
+    "language": "shell",
+    "tool": "shfmt in lint.yml",
+    "origin": "new: layout for bash scripts, read from .editorconfig",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "shfmt -d" }]
+  },
+  {
+    "id": "typescript.lint-gate",
+    "language": "typescript",
+    "tool": "npm run lint and npm run typecheck in lint.yml",
+    "origin": "gate for the strict-typescript rules; the repo's own scripts run the package",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "npm run lint" }]
+  },
+  {
+    "id": "all.standards-drift-check",
+    "language": "all",
+    "tool": "scripts/check.mjs in lint.yml",
+    "origin": "keeps every repo on the standard files unchanged",
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "scripts/check.mjs" }]
+  }
+]
