@@ -3,6 +3,20 @@
 One code standard for every NoMercy repo.
 It holds the config files for C#, Kotlin, TypeScript, C and shell, a reusable CI lint workflow, and a script that tells a repo when it drifts.
 
+## Layout
+
+| Path | Holds |
+|---|---|
+| `typescript/` | the strict-typescript package, with its own tests and release |
+| `csharp/` | `.globalconfig`, `Directory.Build.props` |
+| `kotlin/` | `detekt.yml` |
+| `c/` | `.clang-format`, `.clang-tidy` |
+| `shell/` | `.shellcheckrc` |
+| `php/` | planned, no rules yet |
+| `.editorconfig` | the shared editor rules, at the root |
+| `RULES.md` | every rule and how it is enforced |
+| `.github/workflows/lint.yml` | the reusable lint workflow |
+
 ## What a repo gets
 
 | Language | Standard files | Enforced by |
@@ -10,11 +24,11 @@ It holds the config files for C#, Kotlin, TypeScript, C and shell, a reusable CI
 | All | `.editorconfig` | every IDE, `dotnet format`, ktlint, shfmt |
 | C# | `csharp/.globalconfig`, `csharp/Directory.Build.props` | `dotnet build` (EnforceCodeStyleInBuild), `dotnet format --verify-no-changes`, CSharpier when the repo opts in |
 | Kotlin | `kotlin/detekt.yml`, ktlint keys in `.editorconfig` | detekt, ktlint |
-| TypeScript | `ts/standard.json` names [`@nomercy-entertainment/strict-typescript`](https://github.com/NoMercy-Entertainment/strict-typescript) | ESLint, oxlint, jscpd, cspell, tsc |
+| TypeScript | `typescript/` is the published package `@nomercy-entertainment/strict-typescript` | ESLint, oxlint, jscpd, cspell, tsc |
 | C and C++ | `c/.clang-format`, `c/.clang-tidy` | clang-format, clang-tidy |
 | Shell | `shell/.shellcheckrc`, shfmt keys in `.editorconfig` | shellcheck, shfmt |
 
-TypeScript is not copied here. The rules live in the published `strict-typescript` package, and a TypeScript repo depends on it.
+TypeScript is not copied. The package lives in `typescript/`, and a TypeScript repo depends on it.
 
 `RULES.md` lists every rule: its id, the tool and exact setting that enforces it, and the file and line it came from.
 A rule no tool can enforce is a row too, marked "not enforceable by a tool" with the reason.
@@ -29,7 +43,7 @@ A rule no tool can enforce is a row too, marked "not enforceable by a tool" with
 | `kotlin/detekt.yml` | `config/detekt/detekt.yml` | identical |
 | `c/.clang-format`, `c/.clang-tidy` | repo root | identical |
 | `shell/.shellcheckrc` | repo root | identical |
-| `ts/standard.json` | none | `package.json` lists `@nomercy-entertainment/strict-typescript` |
+| `typescript/package.json` | none | `package.json` lists `@nomercy-entertainment/strict-typescript` |
 
 Remove every `csharp_*` and `dotnet_*` key from your own `.editorconfig`. An `.editorconfig` key beats a global config, so a leftover copy would hide a drift.
 
