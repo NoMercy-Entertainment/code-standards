@@ -14,191 +14,191 @@ name: lint
 # Local commands per language are in README.md.
 
 on:
-  workflow_call:
-    inputs:
-      check-standards:
-        description: Fail when the repo drifts from the standard files (scripts/check.mjs).
-        type: boolean
-        default: true
-      csharp:
-        description: Run dotnet build, dotnet format and, when asked, CSharpier.
-        type: boolean
-        default: false
-      kotlin:
-        description: Run ktlint and detekt.
-        type: boolean
-        default: false
-      typescript:
-        description: Run the repo's own lint script (strict-typescript) and type check.
-        type: boolean
-        default: false
-      c:
-        description: Run clang-format and clang-tidy.
-        type: boolean
-        default: false
-      shell:
-        description: Run shellcheck and shfmt.
-        type: boolean
-        default: false
-      dotnet-solution:
-        description: Solution or project to build and format. Empty means the one in the repo root.
-        type: string
-        default: ''
-      dotnet-version:
-        type: string
-        default: 10.0.x
-      csharpier:
-        description: Also run dotnet csharpier check . (the repo pins the tool in its manifest).
-        type: boolean
-        default: false
-      detekt-command:
-        type: string
-        default: ./gradlew detekt
-      node-version:
-        type: string
-        default: '22'
-      package-manager:
-        description: Package manager of the typescript job, npm, yarn or pnpm. A yarn or pnpm repo pins its version in packageManager.
-        type: string
-        default: npm
-      standards-ref:
-        description: Branch, tag or commit of code-standards that scripts/check.mjs comes from.
-        type: string
-        default: master
+    workflow_call:
+        inputs:
+            check-standards:
+                description: Fail when the repo drifts from the standard files (scripts/check.mjs).
+                type: boolean
+                default: true
+            csharp:
+                description: Run dotnet build, dotnet format and, when asked, CSharpier.
+                type: boolean
+                default: false
+            kotlin:
+                description: Run ktlint and detekt.
+                type: boolean
+                default: false
+            typescript:
+                description: Run the repo's own lint script (strict-typescript) and type check.
+                type: boolean
+                default: false
+            c:
+                description: Run clang-format and clang-tidy.
+                type: boolean
+                default: false
+            shell:
+                description: Run shellcheck and shfmt.
+                type: boolean
+                default: false
+            dotnet-solution:
+                description: Solution or project to build and format. Empty means the one in the repo root.
+                type: string
+                default: ''
+            dotnet-version:
+                type: string
+                default: 10.0.x
+            csharpier:
+                description: Also run dotnet csharpier check . (the repo pins the tool in its manifest).
+                type: boolean
+                default: false
+            detekt-command:
+                type: string
+                default: ./gradlew detekt
+            node-version:
+                type: string
+                default: '22'
+            package-manager:
+                description: Package manager of the typescript job, npm, yarn or pnpm. A yarn or pnpm repo pins its version in packageManager.
+                type: string
+                default: npm
+            standards-ref:
+                description: Branch, tag or commit of code-standards that scripts/check.mjs comes from.
+                type: string
+                default: master
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  standards:
-    if: ${{ inputs.check-standards }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/checkout@v4.2.2
-        with:
-          repository: NoMercy-Entertainment/code-standards
-          ref: ${{ inputs.standards-ref }}
-          path: .code-standards
-      - uses: actions/setup-node@v4.1.0
-        with:
-          node-version: ${{ inputs.node-version }}
-      - name: Standard files are present and unchanged
-        run: node .code-standards/scripts/check.mjs "$GITHUB_WORKSPACE"
+    standards:
+        if: ${{ inputs.check-standards }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - uses: actions/checkout@v4.2.2
+              with:
+                  repository: NoMercy-Entertainment/code-standards
+                  ref: ${{ inputs.standards-ref }}
+                  path: .code-standards
+            - uses: actions/setup-node@v4.1.0
+              with:
+                  node-version: ${{ inputs.node-version }}
+            - name: Standard files are present and unchanged
+              run: node .code-standards/scripts/check.mjs "$GITHUB_WORKSPACE"
 
-  csharp:
-    if: ${{ inputs.csharp }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-dotnet@v4.1.0
-        with:
-          dotnet-version: ${{ inputs.dotnet-version }}
-      - name: Build (EnforceCodeStyleInBuild and TreatWarningsAsErrors fail it)
-        env:
-          SOLUTION: ${{ inputs.dotnet-solution }}
-        run: dotnet build $SOLUTION --no-incremental
-      - name: Style
-        env:
-          SOLUTION: ${{ inputs.dotnet-solution }}
-        run: dotnet format style $SOLUTION --verify-no-changes --severity warn --no-restore
-      - name: Whitespace
-        env:
-          SOLUTION: ${{ inputs.dotnet-solution }}
-        run: dotnet format whitespace $SOLUTION --verify-no-changes --no-restore
-      - name: CSharpier
-        if: ${{ inputs.csharpier }}
-        run: dotnet tool restore && dotnet csharpier check .
-      - name: Working tree is clean
-        run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+    csharp:
+        if: ${{ inputs.csharp }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - uses: actions/setup-dotnet@v4.1.0
+              with:
+                  dotnet-version: ${{ inputs.dotnet-version }}
+            - name: Build (EnforceCodeStyleInBuild and TreatWarningsAsErrors fail it)
+              env:
+                  SOLUTION: ${{ inputs.dotnet-solution }}
+              run: dotnet build $SOLUTION --no-incremental
+            - name: Style
+              env:
+                  SOLUTION: ${{ inputs.dotnet-solution }}
+              run: dotnet format style $SOLUTION --verify-no-changes --severity warn --no-restore
+            - name: Whitespace
+              env:
+                  SOLUTION: ${{ inputs.dotnet-solution }}
+              run: dotnet format whitespace $SOLUTION --verify-no-changes --no-restore
+            - name: CSharpier
+              if: ${{ inputs.csharpier }}
+              run: dotnet tool restore && dotnet csharpier check .
+            - name: Working tree is clean
+              run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 
-  kotlin:
-    if: ${{ inputs.kotlin }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-java@v4.5.0
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: ktlint
-        run: |
-          curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint
-          chmod +x ktlint
-          ./ktlint "**/*.kt" "**/*.kts" "!**/build/**"
-      - name: detekt
-        env:
-          DETEKT_COMMAND: ${{ inputs.detekt-command }}
-        run: $DETEKT_COMMAND
-      - name: Working tree is clean
-        run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+    kotlin:
+        if: ${{ inputs.kotlin }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - uses: actions/setup-java@v4.5.0
+              with:
+                  distribution: temurin
+                  java-version: '21'
+            - name: ktlint
+              run: |
+                  curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint
+                  chmod +x ktlint
+                  ./ktlint "**/*.kt" "**/*.kts" "!**/build/**"
+            - name: detekt
+              env:
+                  DETEKT_COMMAND: ${{ inputs.detekt-command }}
+              run: $DETEKT_COMMAND
+            - name: Working tree is clean
+              run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 
-  typescript:
-    if: ${{ inputs.typescript }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - name: Enable Corepack
-        if: ${{ inputs.package-manager != 'npm' }}
-        run: corepack enable
-      - uses: actions/setup-node@v4.1.0
-        with:
-          node-version: ${{ inputs.node-version }}
-      - name: Install
-        env:
-          PACKAGE_MANAGER: ${{ inputs.package-manager }}
-        run: |
-          case "$PACKAGE_MANAGER" in
-            npm) npm ci ;;
-            yarn) yarn install --immutable ;;
-            pnpm) pnpm install --frozen-lockfile ;;
-            *) echo "package-manager must be npm, yarn or pnpm"; exit 1 ;;
-          esac
-      - name: Lint (strict-typescript)
-        env:
-          PACKAGE_MANAGER: ${{ inputs.package-manager }}
-        run: |
-          case "$PACKAGE_MANAGER" in
-            npm) npm run lint ;;
-            yarn) yarn run lint ;;
-            pnpm) pnpm run lint ;;
-          esac
-      - name: Type check
-        env:
-          PACKAGE_MANAGER: ${{ inputs.package-manager }}
-        run: |
-          case "$PACKAGE_MANAGER" in
-            npm) npm run typecheck ;;
-            yarn) yarn run typecheck ;;
-            pnpm) pnpm run typecheck ;;
-          esac
-      - name: Working tree is clean
-        run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+    typescript:
+        if: ${{ inputs.typescript }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - name: Enable Corepack
+              if: ${{ inputs.package-manager != 'npm' }}
+              run: corepack enable
+            - uses: actions/setup-node@v4.1.0
+              with:
+                  node-version: ${{ inputs.node-version }}
+            - name: Install
+              env:
+                  PACKAGE_MANAGER: ${{ inputs.package-manager }}
+              run: |
+                  case "$PACKAGE_MANAGER" in
+                    npm) npm ci ;;
+                    yarn) yarn install --immutable ;;
+                    pnpm) pnpm install --frozen-lockfile ;;
+                    *) echo "package-manager must be npm, yarn or pnpm"; exit 1 ;;
+                  esac
+            - name: Lint (strict-typescript)
+              env:
+                  PACKAGE_MANAGER: ${{ inputs.package-manager }}
+              run: |
+                  case "$PACKAGE_MANAGER" in
+                    npm) npm run lint ;;
+                    yarn) yarn run lint ;;
+                    pnpm) pnpm run lint ;;
+                  esac
+            - name: Type check
+              env:
+                  PACKAGE_MANAGER: ${{ inputs.package-manager }}
+              run: |
+                  case "$PACKAGE_MANAGER" in
+                    npm) npm run typecheck ;;
+                    yarn) yarn run typecheck ;;
+                    pnpm) pnpm run typecheck ;;
+                  esac
+            - name: Working tree is clean
+              run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 
-  c:
-    if: ${{ inputs.c }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - name: Install clang tools
-        run: sudo apt-get update && sudo apt-get install -y clang-format clang-tidy
-      - name: clang-format
-        run: git ls-files '*.c' '*.cc' '*.cpp' '*.cxx' '*.h' '*.hh' '*.hpp' '*.hxx' | xargs -r clang-format --dry-run --Werror
-      - name: clang-tidy
-        run: git ls-files '*.c' '*.cc' '*.cpp' '*.cxx' | xargs -r clang-tidy --quiet
-      - name: Working tree is clean
-        run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+    c:
+        if: ${{ inputs.c }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - name: Install clang tools
+              run: sudo apt-get update && sudo apt-get install -y clang-format clang-tidy
+            - name: clang-format
+              run: git ls-files '*.c' '*.cc' '*.cpp' '*.cxx' '*.h' '*.hh' '*.hpp' '*.hxx' | xargs -r clang-format --dry-run --Werror
+            - name: clang-tidy
+              run: git ls-files '*.c' '*.cc' '*.cpp' '*.cxx' | xargs -r clang-tidy --quiet
+            - name: Working tree is clean
+              run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 
-  shell:
-    if: ${{ inputs.shell }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - name: Install shfmt
-        run: sudo apt-get update && sudo apt-get install -y shfmt
-      - name: shellcheck
-        run: git ls-files '*.sh' '*.bash' | xargs -r shellcheck
-      - name: shfmt
-        run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -i 0 -d
-      - name: Working tree is clean
-        run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+    shell:
+        if: ${{ inputs.shell }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4.2.2
+            - name: Install shfmt
+              run: sudo apt-get update && sudo apt-get install -y shfmt
+            - name: shellcheck
+              run: git ls-files '*.sh' '*.bash' | xargs -r shellcheck
+            - name: shfmt
+              run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -i 0 -d
+            - name: Working tree is clean
+              run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }

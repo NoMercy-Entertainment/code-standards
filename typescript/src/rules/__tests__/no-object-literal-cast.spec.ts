@@ -19,27 +19,27 @@ RuleTester.itOnly = it.only;
 const tester = new RuleTester();
 
 tester.run('no-object-literal-cast', noObjectLiteralCast, {
-  valid: [
-    'const config = { retries: 3 } as const;',
-    'const change: SubtitleCueChange = { cues: [], language: undefined };',
-    'const narrowed = payload as SubtitleCueChange;',
-    'const list = [] as number[];',
-    // Angle-bracket assertion on a non-literal is not this rule's concern.
-    'const narrowed = <SubtitleCueChange>payload;',
-  ],
-  invalid: [
-    {
-      code: 'const change = { cues: [], language: undefined } as SubtitleCueChange;',
-      errors: [{ messageId: 'literalCast' }],
-    },
-    {
-      code: 'emit(\'subtitleCue\', { cues: [] } as SubtitleCueChange);',
-      errors: [{ messageId: 'literalCast' }],
-    },
-    // Angle-bracket assertion is equally banned.
-    {
-      code: 'const change = <SubtitleCueChange>{ cues: [] };',
-      errors: [{ messageId: 'literalCast' }],
-    },
-  ],
+	valid: [
+		'const config = { retries: 3 } as const;',
+		'const change: SubtitleCueChange = { cues: [], language: undefined };',
+		'const narrowed = payload as SubtitleCueChange;',
+		'const list = [] as number[];',
+		// Angle-bracket assertion on a non-literal is not this rule's concern.
+		'const narrowed = <SubtitleCueChange>payload;',
+	],
+	invalid: [
+		{
+			code: 'const change = { cues: [], language: undefined } as SubtitleCueChange;',
+			errors: [{ messageId: 'literalCast' }],
+		},
+		{
+			code: 'emit(\'subtitleCue\', { cues: [] } as SubtitleCueChange);',
+			errors: [{ messageId: 'literalCast' }],
+		},
+		// Angle-bracket assertion is equally banned.
+		{
+			code: 'const change = <SubtitleCueChange>{ cues: [] };',
+			errors: [{ messageId: 'literalCast' }],
+		},
+	],
 });

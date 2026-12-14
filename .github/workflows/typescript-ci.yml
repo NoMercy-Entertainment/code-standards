@@ -1,43 +1,43 @@
 name: typescript-ci
 
 on:
-  push:
-    branches: [master]
-    paths: ['typescript/**', '.github/workflows/typescript-ci.yml']
-  pull_request:
-    paths: ['typescript/**', '.github/workflows/typescript-ci.yml']
-  workflow_dispatch:
+    push:
+        branches: [master]
+        paths: ['typescript/**', '.github/workflows/typescript-ci.yml']
+    pull_request:
+        paths: ['typescript/**', '.github/workflows/typescript-ci.yml']
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 defaults:
-  run:
-    working-directory: typescript
+    run:
+        working-directory: typescript
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: typescript/package-lock.json
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: typescript/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+            - name: Install dependencies
+              run: npm ci
 
-      - name: Build
-        run: npm run build
+            - name: Build
+              run: npm run build
 
-      - name: Typecheck
-        run: npm run typecheck
+            - name: Typecheck
+              run: npm run typecheck
 
-      - name: Unit tests
-        run: npm test
+            - name: Unit tests
+              run: npm test
 
-      - name: Lint
-        run: npm run lint
+            - name: Lint
+              run: npm run lint

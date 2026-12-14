@@ -19,35 +19,35 @@ RuleTester.itOnly = it.only;
 const tester = new RuleTester();
 
 tester.run('arrow-ternary-body', arrowTernaryBody, {
-  valid: [
-    // A ternary body starts on the line after the arrow, without brackets.
-    'const pick = (a: boolean) =>\n  a\n    ? 1\n    : 2',
-    // Brackets that belong to a member read stay.
-    'const bare = (name: string) => (name ? \'a\' : \'b\').toLowerCase()',
-    // An object body keeps its brackets.
-    'const make = () => ({ a: 1 })',
-  ],
-  invalid: [
-    // A tab-indented file gets tab indents from the fix.
-    {
-      code: 'const pick = (a: boolean) => (a\n\t? 1\n\t: 2)\n',
-      output: 'const pick = (a: boolean) =>\n\ta\n\t? 1\n\t: 2\n',
-      errors: [{ messageId: 'nextLine' }],
-    },
-    {
-      code: 'const pick = (a: boolean) => (a\n  ? 1\n  : 2)',
-      output: 'const pick = (a: boolean) =>\n  a\n  ? 1\n  : 2',
-      errors: [{ messageId: 'nextLine' }],
-    },
-    {
-      code: 'list.map((row) => (row.on\n  ? { ...row }\n  : row))',
-      output: 'list.map((row) =>\n  row.on\n  ? { ...row }\n  : row)',
-      errors: [{ messageId: 'nextLine' }],
-    },
-    {
-      code: 'function f() {\n  return (a: boolean) => (a ? 1 : 2)\n}',
-      output: 'function f() {\n  return (a: boolean) =>\n    a ? 1 : 2\n}',
-      errors: [{ messageId: 'nextLine' }],
-    },
-  ],
+	valid: [
+		// A ternary body starts on the line after the arrow, without brackets.
+		'const pick = (a: boolean) =>\n  a\n    ? 1\n    : 2',
+		// Brackets that belong to a member read stay.
+		'const bare = (name: string) => (name ? \'a\' : \'b\').toLowerCase()',
+		// An object body keeps its brackets.
+		'const make = () => ({ a: 1 })',
+	],
+	invalid: [
+		// A tab-indented file gets tab indents from the fix.
+		{
+			code: 'const pick = (a: boolean) => (a\n\t? 1\n\t: 2)\n',
+			output: 'const pick = (a: boolean) =>\n\ta\n\t? 1\n\t: 2\n',
+			errors: [{ messageId: 'nextLine' }],
+		},
+		{
+			code: 'const pick = (a: boolean) => (a\n  ? 1\n  : 2)',
+			output: 'const pick = (a: boolean) =>\n  a\n  ? 1\n  : 2',
+			errors: [{ messageId: 'nextLine' }],
+		},
+		{
+			code: 'list.map((row) => (row.on\n  ? { ...row }\n  : row))',
+			output: 'list.map((row) =>\n  row.on\n  ? { ...row }\n  : row)',
+			errors: [{ messageId: 'nextLine' }],
+		},
+		{
+			code: 'function f() {\n  return (a: boolean) => (a ? 1 : 2)\n}',
+			output: 'function f() {\n  return (a: boolean) =>\n    a ? 1 : 2\n}',
+			errors: [{ messageId: 'nextLine' }],
+		},
+	],
 });

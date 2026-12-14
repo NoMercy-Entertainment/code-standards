@@ -19,42 +19,42 @@ RuleTester.itOnly = it.only;
 const tester = new RuleTester();
 
 tester.run('members-per-line', membersPerLine, {
-  valid: [
-    // Three type members, each on its own line.
-    'type Query = {\n  data: string;\n  isPending: boolean;\n  isError: boolean;\n}',
-    // Two entries fit on one line.
-    'type Link = { name: string; label: string }',
-    'const link = { name: 1, label: 2 }',
-    // Three object entries, each on its own line.
-    'const all = {\n  ...labels,\n  ...words,\n  roles: 1,\n}',
-  ],
-  invalid: [
-    // A tab-indented file gets tab indents from the fix.
-    {
-      code: 'function f() {\n\tconst q: { a: 1, b: 2, c: 3 } = x\n}',
-      output: 'function f() {\n\tconst q: {\n\t\ta: 1;\n\t\tb: 2;\n\t\tc: 3;\n\t} = x\n}',
-      errors: [{ messageId: 'perLine' }],
-    },
-    {
-      code: 'type Query<T> = { data: T; isPending: boolean; isError: boolean }',
-      output: 'type Query<T> = {\n\tdata: T;\n\tisPending: boolean;\n\tisError: boolean;\n}',
-      errors: [{ messageId: 'perLine' }],
-    },
-    {
-      code: 'function f() {\n  const q: { a: 1, b: 2, c: 3 } = x\n}',
-      output: 'function f() {\n  const q: {\n    a: 1;\n    b: 2;\n    c: 3;\n  } = x\n}',
-      errors: [{ messageId: 'perLine' }],
-    },
-    {
-      code: 'type Half = {\n  a: 1; b: 2\n  c: 3\n}',
-      output: 'type Half = {\n  a: 1;\n  b: 2;\n  c: 3;\n}',
-      errors: [{ messageId: 'perLine' }],
-    },
-    {
-      code: 'function f() {\n  return { ...labels, ...words(\'x\'), roles: words(\'y\') }\n}',
-      output:
-        'function f() {\n  return {\n    ...labels,\n    ...words(\'x\'),\n    roles: words(\'y\'),\n  }\n}',
-      errors: [{ messageId: 'perLine' }],
-    },
-  ],
+	valid: [
+		// Three type members, each on its own line.
+		'type Query = {\n  data: string;\n  isPending: boolean;\n  isError: boolean;\n}',
+		// Two entries fit on one line.
+		'type Link = { name: string; label: string }',
+		'const link = { name: 1, label: 2 }',
+		// Three object entries, each on its own line.
+		'const all = {\n  ...labels,\n  ...words,\n  roles: 1,\n}',
+	],
+	invalid: [
+		// A tab-indented file gets tab indents from the fix.
+		{
+			code: 'function f() {\n\tconst q: { a: 1, b: 2, c: 3 } = x\n}',
+			output: 'function f() {\n\tconst q: {\n\t\ta: 1;\n\t\tb: 2;\n\t\tc: 3;\n\t} = x\n}',
+			errors: [{ messageId: 'perLine' }],
+		},
+		{
+			code: 'type Query<T> = { data: T; isPending: boolean; isError: boolean }',
+			output: 'type Query<T> = {\n\tdata: T;\n\tisPending: boolean;\n\tisError: boolean;\n}',
+			errors: [{ messageId: 'perLine' }],
+		},
+		{
+			code: 'function f() {\n  const q: { a: 1, b: 2, c: 3 } = x\n}',
+			output: 'function f() {\n  const q: {\n    a: 1;\n    b: 2;\n    c: 3;\n  } = x\n}',
+			errors: [{ messageId: 'perLine' }],
+		},
+		{
+			code: 'type Half = {\n  a: 1; b: 2\n  c: 3\n}',
+			output: 'type Half = {\n  a: 1;\n  b: 2;\n  c: 3;\n}',
+			errors: [{ messageId: 'perLine' }],
+		},
+		{
+			code: 'function f() {\n  return { ...labels, ...words(\'x\'), roles: words(\'y\') }\n}',
+			output:
+				'function f() {\n  return {\n    ...labels,\n    ...words(\'x\'),\n    roles: words(\'y\'),\n  }\n}',
+			errors: [{ messageId: 'perLine' }],
+		},
+	],
 });

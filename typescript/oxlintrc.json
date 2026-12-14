@@ -1,9 +1,9 @@
 {
-  "plugins": ["eslint", "typescript", "unicorn", "oxc", "vue", "vitest"],
-  "env": {
-    "browser": true
-  },
-  "categories": {
-    "correctness": "error"
-  }
+	"plugins": ["eslint", "typescript", "unicorn", "oxc", "vue", "vitest"],
+	"env": {
+		"browser": true
+	},
+	"categories": {
+		"correctness": "error"
+	}
 }

@@ -1,87 +1,87 @@
 {
-  "bar.think-3-before-writing": { "notEnforceable": "a judgment about place, structure and path; no tool sees intent" },
-  "bar.placement-by-responsibility": { "notEnforceable": "which layer and domain folder a file belongs to is a judgment; a tool cannot know a file's responsibility" },
-  "bar.one-responsibility-per-file-class-and-function": {
-    "tool": "detekt and clang-tidy size limits",
-    "partial": "C# and TypeScript have no size limit in the sources, and whether a function does one thing is a judgment",
-    "settings": [
-      { "file": "kotlin/detekt.yml", "contains": "  LongMethod:" },
-      { "file": "kotlin/detekt.yml", "contains": "  LargeClass:" },
-      { "file": "c/.clang-tidy", "contains": "readability-function-size.LineThreshold" }
-    ]
-  },
-  "bar.dry-strongly-encouraged-not-absolute": {
-    "tool": "jscpd through strict-typescript",
-    "partial": "only TypeScript has a duplicate detector in the sources, and the Rule of Three is a judgment",
-    "settings": [{ "file": "typescript/jscpd.json", "contains": "\"minTokens\"" }]
-  },
-  "bar.solid": { "notEnforceable": "design judgment: interfaces, constructor injection, god classes and growing switch statements need review" },
-  "bar.no-bloat-yagni": {
-    "tool": "detekt unused-code rules and IDE0005",
-    "partial": "speculative parameters and abstractions are a judgment",
-    "settings": [
-      { "file": "kotlin/detekt.yml", "contains": "  UnusedPrivateMember:" },
-      { "file": "kotlin/detekt.yml", "contains": "  UnusedParameter:" },
-      { "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0005.severity = error" }
-    ]
-  },
-  "bar.match-the-surrounding-code": {
-    "tool": "Roslyn and MSBuild",
-    "partial": "async all the way, Result<T> over exceptions and null, and one naming style are not checked by a tool here",
-    "settings": [
-      { "file": "csharp/.globalconfig", "contains": "csharp_style_namespace_declarations = file_scoped:error" },
-      { "file": "csharp/Directory.Build.props", "contains": "<Nullable>enable</Nullable>" }
-    ]
-  },
-  "bar.explicit-types-never-var": {
-    "tool": "Roslyn IDE0008",
-    "settings": [
-      { "file": "csharp/.globalconfig", "contains": "csharp_style_var_elsewhere = false:error" },
-      { "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0008.severity = error" }
-    ]
-  },
-  "bar.license-header-on-every-source-file-you-create": { "notEnforceable": "the header text differs per repo; a repo opts in with file_header_template (C#) or detekt AbsentOrWrongFileLicense (Kotlin)" },
-  "bar.never-leave-a-temp-file-behind": {
-    "tool": "lint.yml working-tree-clean step",
-    "partial": "it catches files a CI run leaves behind; a scratch file committed on purpose is a review matter",
-    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "git status --porcelain" }]
-  },
-  "bar.format-with-csharpier-before-every-commit": {
-    "tool": "CSharpier in lint.yml",
-    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "csharpier check" }]
-  },
-  "bar.run-the-cleanup-gate-not-just-csharpier": {
-    "tool": "dotnet format style in lint.yml, IDE0005 in .globalconfig",
-    "partial": "the ReSharper inspections for a redundant nullable suppression and merge-into-pattern are not in lint.yml",
-    "settings": [
-      { "file": ".github/workflows/lint.yml", "contains": "dotnet format style" },
-      { "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0005.severity = error" }
-    ]
-  },
-  "bar.test-data-shapes-and-the-consequences-of-actions": { "notEnforceable": "what a test asserts is a judgment about behavior; no linter reads it" },
-  "bar.surface-smoke-only-tests-are-void": { "notEnforceable": "telling a smoke test from a behavior test is a judgment; no linter reads it" },
-  "bar.a-test-must-be-able-to-fail-for": { "notEnforceable": "proving a test can fail needs mutation testing, which no source sets up" },
+	"bar.think-3-before-writing": { "notEnforceable": "a judgment about place, structure and path; no tool sees intent" },
+	"bar.placement-by-responsibility": { "notEnforceable": "which layer and domain folder a file belongs to is a judgment; a tool cannot know a file's responsibility" },
+	"bar.one-responsibility-per-file-class-and-function": {
+		"tool": "detekt and clang-tidy size limits",
+		"partial": "C# and TypeScript have no size limit in the sources, and whether a function does one thing is a judgment",
+		"settings": [
+			{ "file": "kotlin/detekt.yml", "contains": "  LongMethod:" },
+			{ "file": "kotlin/detekt.yml", "contains": "  LargeClass:" },
+			{ "file": "c/.clang-tidy", "contains": "readability-function-size.LineThreshold" }
+		]
+	},
+	"bar.dry-strongly-encouraged-not-absolute": {
+		"tool": "jscpd through strict-typescript",
+		"partial": "only TypeScript has a duplicate detector in the sources, and the Rule of Three is a judgment",
+		"settings": [{ "file": "typescript/jscpd.json", "contains": "\"minTokens\"" }]
+	},
+	"bar.solid": { "notEnforceable": "design judgment: interfaces, constructor injection, god classes and growing switch statements need review" },
+	"bar.no-bloat-yagni": {
+		"tool": "detekt unused-code rules and IDE0005",
+		"partial": "speculative parameters and abstractions are a judgment",
+		"settings": [
+			{ "file": "kotlin/detekt.yml", "contains": "  UnusedPrivateMember:" },
+			{ "file": "kotlin/detekt.yml", "contains": "  UnusedParameter:" },
+			{ "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0005.severity = error" }
+		]
+	},
+	"bar.match-the-surrounding-code": {
+		"tool": "Roslyn and MSBuild",
+		"partial": "async all the way, Result<T> over exceptions and null, and one naming style are not checked by a tool here",
+		"settings": [
+			{ "file": "csharp/.globalconfig", "contains": "csharp_style_namespace_declarations = file_scoped:error" },
+			{ "file": "csharp/Directory.Build.props", "contains": "<Nullable>enable</Nullable>" }
+		]
+	},
+	"bar.explicit-types-never-var": {
+		"tool": "Roslyn IDE0008",
+		"settings": [
+			{ "file": "csharp/.globalconfig", "contains": "csharp_style_var_elsewhere = false:error" },
+			{ "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0008.severity = error" }
+		]
+	},
+	"bar.license-header-on-every-source-file-you-create": { "notEnforceable": "the header text differs per repo; a repo opts in with file_header_template (C#) or detekt AbsentOrWrongFileLicense (Kotlin)" },
+	"bar.never-leave-a-temp-file-behind": {
+		"tool": "lint.yml working-tree-clean step",
+		"partial": "it catches files a CI run leaves behind; a scratch file committed on purpose is a review matter",
+		"settings": [{ "file": ".github/workflows/lint.yml", "contains": "git status --porcelain" }]
+	},
+	"bar.format-with-csharpier-before-every-commit": {
+		"tool": "CSharpier in lint.yml",
+		"settings": [{ "file": ".github/workflows/lint.yml", "contains": "csharpier check" }]
+	},
+	"bar.run-the-cleanup-gate-not-just-csharpier": {
+		"tool": "dotnet format style in lint.yml, IDE0005 in .globalconfig",
+		"partial": "the ReSharper inspections for a redundant nullable suppression and merge-into-pattern are not in lint.yml",
+		"settings": [
+			{ "file": ".github/workflows/lint.yml", "contains": "dotnet format style" },
+			{ "file": "csharp/.globalconfig", "contains": "dotnet_diagnostic.IDE0005.severity = error" }
+		]
+	},
+	"bar.test-data-shapes-and-the-consequences-of-actions": { "notEnforceable": "what a test asserts is a judgment about behavior; no linter reads it" },
+	"bar.surface-smoke-only-tests-are-void": { "notEnforceable": "telling a smoke test from a behavior test is a judgment; no linter reads it" },
+	"bar.a-test-must-be-able-to-fail-for": { "notEnforceable": "proving a test can fail needs mutation testing, which no source sets up" },
 
-  "ts.tsconfig.incremental": { "notEnforceable": "a build-speed option of one app, not a quality rule" },
+	"ts.tsconfig.incremental": { "notEnforceable": "a build-speed option of one app, not a quality rule" },
 
-  "cs.resharper-highlights": { "notEnforceable": "IDE-only highlight levels for Rider; they have no build or CI effect" },
-  "cs.file_header_template": { "notEnforceable": "the header text differs per repo; a repo sets file_header_template itself" },
-  "diag.IDE0073": { "notEnforceable": "the header text differs per repo; IDE0073 stays at suggestion until a repo sets file_header_template" },
-  "diag.IDE0078": { "notEnforceable": "no Roslyn analyzer reports it, so the suggestion severity never fires in the build" },
-  "diag.IDE0080": { "notEnforceable": "no Roslyn analyzer reports it, so the suggestion severity never fires in the build" },
-  "diag.IDE0083": { "notEnforceable": "no Roslyn analyzer reports it, so the suggestion severity never fires in the build" },
-  "diag.CB001": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
-  "diag.NA0001": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
-  "diag.NMS001": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
-  "diag.NMS002": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
-  "diag.NMS003": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
-  "diag.NMS001@src/NoMercy.Storage/**.cs": { "notEnforceable": "a folder of nomercy-media-server; the storage analyzer is not shipped here" },
-  "diag.NMS002@src/NoMercy.Storage/**.cs": { "notEnforceable": "a folder of nomercy-media-server; the storage analyzer is not shipped here" },
+	"cs.resharper-highlights": { "notEnforceable": "IDE-only highlight levels for Rider; they have no build or CI effect" },
+	"cs.file_header_template": { "notEnforceable": "the header text differs per repo; a repo sets file_header_template itself" },
+	"diag.IDE0073": { "notEnforceable": "the header text differs per repo; IDE0073 stays at suggestion until a repo sets file_header_template" },
+	"diag.IDE0078": { "notEnforceable": "no Roslyn analyzer reports it, so the suggestion severity never fires in the build" },
+	"diag.IDE0080": { "notEnforceable": "no Roslyn analyzer reports it, so the suggestion severity never fires in the build" },
+	"diag.IDE0083": { "notEnforceable": "no Roslyn analyzer reports it, so the suggestion severity never fires in the build" },
+	"diag.CB001": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
+	"diag.NA0001": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
+	"diag.NMS001": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
+	"diag.NMS002": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
+	"diag.NMS003": { "notEnforceable": "the analyzer exists only in nomercy-media-server (src/NoMercy.Analyzers); this repo does not ship it" },
+	"diag.NMS001@src/NoMercy.Storage/**.cs": { "notEnforceable": "a folder of nomercy-media-server; the storage analyzer is not shipped here" },
+	"diag.NMS002@src/NoMercy.Storage/**.cs": { "notEnforceable": "a folder of nomercy-media-server; the storage analyzer is not shipped here" },
 
-  "props.analyzer-companion": { "notEnforceable": "the NoMercy.Analyzers project exists only in nomercy-media-server" },
-  "props.TargetFramework": { "notEnforceable": "the target framework is a repo fact; all three sources use net10.0 today" },
-  "props.ManagePackageVersionsCentrally": { "notEnforceable": "needs a Directory.Packages.props, which is a repo fact" },
-  "props.CentralPackageTransitivePinningEnabled": { "notEnforceable": "needs a Directory.Packages.props, which is a repo fact" },
+	"props.analyzer-companion": { "notEnforceable": "the NoMercy.Analyzers project exists only in nomercy-media-server" },
+	"props.TargetFramework": { "notEnforceable": "the target framework is a repo fact; all three sources use net10.0 today" },
+	"props.ManagePackageVersionsCentrally": { "notEnforceable": "needs a Directory.Packages.props, which is a repo fact" },
+	"props.CentralPackageTransitivePinningEnabled": { "notEnforceable": "needs a Directory.Packages.props, which is a repo fact" },
 
-  "kt.detekt.comments.AbsentOrWrongFileLicense": { "notEnforceable": "the header text differs per repo; the shared file keeps it off and a repo turns it on with an override" }
+	"kt.detekt.comments.AbsentOrWrongFileLicense": { "notEnforceable": "the header text differs per repo; the shared file keeps it off and a repo turns it on with an override" }
 }

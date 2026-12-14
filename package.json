@@ -1,18 +1,18 @@
 {
-  "name": "@nomercy-entertainment/code-standards",
-  "version": "0.1.0",
-  "description": "One code standard for every NoMercy repo: C#, Kotlin, TypeScript, C and shell.",
-  "type": "module",
-  "license": "Apache-2.0",
-  "private": true,
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "check": "node scripts/check.mjs",
-    "rules:extract": "node scripts/extract-rules.mjs --sources rules/sources.json --out rules/source-rules.json",
-    "rules:build": "node scripts/build-rules.mjs",
-    "rules:check": "node scripts/build-rules.mjs --check"
-  }
+	"name": "@nomercy-entertainment/code-standards",
+	"version": "0.1.0",
+	"description": "One code standard for every NoMercy repo: C#, Kotlin, TypeScript, C and shell.",
+	"type": "module",
+	"license": "Apache-2.0",
+	"private": true,
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"test": "node --test test/*.test.mjs",
+		"check": "node scripts/check.mjs",
+		"rules:extract": "node scripts/extract-rules.mjs --sources rules/sources.json --out rules/source-rules.json",
+		"rules:build": "node scripts/build-rules.mjs",
+		"rules:check": "node scripts/build-rules.mjs --check"
+	}
 }
