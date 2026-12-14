@@ -231,5 +231,5 @@ The source column says why each one exists.
 | `shell.shellcheck` | shell | shellcheck | `shell=bash` | new: static checks for bash scripts |
 | `shell.shellcheck-optional-checks` | shell | shellcheck | `enable=require-double-brackets` | new: the optional checks that catch unquoted and unassigned variables |
 | `shell.shfmt` | shell | shfmt in lint.yml | `run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -d` | new: layout for bash scripts, read from .editorconfig |
-| `typescript.lint-gate` | typescript | npm run lint and npm run typecheck in lint.yml | `run: npm run lint` | gate for the strict-typescript rules; the repo's own scripts run the package |
+| `typescript.lint-gate` | typescript | npm run lint and npm run typecheck in lint.yml | `npm) npm run lint ;;` | gate for the strict-typescript rules; the repo's own scripts run the package |
 | `all.standards-drift-check` | all | scripts/check.mjs in lint.yml | `description: Fail when the repo drifts from the standard files (scripts/check.mjs).` | keeps every repo on the standard files unchanged |

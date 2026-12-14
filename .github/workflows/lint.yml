@@ -10,7 +10,7 @@ name: lint
 #         typescript: true
 #
 # Inputs: check-standards (default true), csharp, kotlin, typescript, c, shell,
-# dotnet-solution, dotnet-version, csharpier, detekt-command, node-version, standards-ref.
+# dotnet-solution, dotnet-version, csharpier, detekt-command, node-version, package-manager, standards-ref.
 # Local commands per language are in README.md.
 
 on:
@@ -57,6 +57,10 @@ on:
       node-version:
         type: string
         default: '22'
+      package-manager:
+        description: Package manager of the typescript job, npm, yarn or pnpm. A yarn or pnpm repo pins its version in packageManager.
+        type: string
+        default: npm
       standards-ref:
         description: Branch, tag or commit of code-standards that scripts/check.mjs comes from.
         type: string
@@ -134,14 +138,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
+      - name: Enable Corepack
+        if: ${{ inputs.package-manager != 'npm' }}
+        run: corepack enable
       - uses: actions/setup-node@v4.1.0
         with:
           node-version: ${{ inputs.node-version }}
-      - run: npm ci
+      - name: Install
+        env:
+          PACKAGE_MANAGER: ${{ inputs.package-manager }}
+        run: |
+          case "$PACKAGE_MANAGER" in
+            npm) npm ci ;;
+            yarn) yarn install --immutable ;;
+            pnpm) pnpm install --frozen-lockfile ;;
+            *) echo "package-manager must be npm, yarn or pnpm"; exit 1 ;;
+          esac
       - name: Lint (strict-typescript)
-        run: npm run lint
+        env:
+          PACKAGE_MANAGER: ${{ inputs.package-manager }}
+        run: |
+          case "$PACKAGE_MANAGER" in
+            npm) npm run lint ;;
+            yarn) yarn run lint ;;
+            pnpm) pnpm run lint ;;
+          esac
       - name: Type check
-        run: npm run typecheck
+        env:
+          PACKAGE_MANAGER: ${{ inputs.package-manager }}
+        run: |
+          case "$PACKAGE_MANAGER" in
+            npm) npm run typecheck ;;
+            yarn) yarn run typecheck ;;
+            pnpm) pnpm run typecheck ;;
+          esac
       - name: Working tree is clean
         run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 

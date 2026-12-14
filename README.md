@@ -78,7 +78,7 @@ jobs:
       typescript: true
 ```
 
-Inputs: `check-standards` (default true), `csharp`, `kotlin`, `typescript`, `c`, `shell`, `dotnet-solution`, `dotnet-version`, `csharpier`, `detekt-command`, `node-version`, `standards-ref`.
+Inputs: `check-standards` (default true), `csharp`, `kotlin`, `typescript`, `c`, `shell`, `dotnet-solution`, `dotnet-version`, `csharpier`, `detekt-command`, `node-version`, `package-manager` (npm, yarn or pnpm), `standards-ref`.
 Every job ends by failing when the run left a file in the working tree.
 
 ## Lint on your machine
