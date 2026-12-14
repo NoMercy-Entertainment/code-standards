@@ -1,0 +1,140 @@
+{
+  "name": "@nomercy-entertainment/strict-typescript",
+  "version": "0.1.1",
+  "description": "One import for the NoMercy strict TypeScript rules: an ESLint flat config, custom rules, tsconfig presets and an editorconfig.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "NoMercy Entertainment",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoMercy-Entertainment/strict-typescript.git"
+  },
+  "homepage": "https://github.com/NoMercy-Entertainment/strict-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/NoMercy-Entertainment/strict-typescript/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./array": {
+      "types": "./dist/array.d.ts",
+      "default": "./dist/array.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "default": "./dist/plugin.js"
+    },
+    "./tsconfig/*.json": "./tsconfig/*.json",
+    "./oxlintrc.json": "./oxlintrc.json",
+    "./cspell.json": "./cspell.json",
+    "./jscpd.json": "./jscpd.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "strict-typescript": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "hooks",
+    "tsconfig",
+    "oxlintrc.json",
+    "cspell.json",
+    "jscpd.json",
+    ".editorconfig",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "typescript",
+    "tsconfig",
+    "strict",
+    "nomercy"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@stylistic/eslint-plugin": "5.10.0",
+    "@typescript-eslint/utils": "8.71.2",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "typescript-eslint": "8.71.2"
+  },
+  "peerDependencies": {
+    "@intlify/eslint-plugin-vue-i18n": ">=4",
+    "@vitest/eslint-plugin": ">=1",
+    "eslint": ">=9",
+    "eslint-plugin-better-tailwindcss": ">=4",
+    "eslint-plugin-oxlint": ">=1",
+    "eslint-plugin-playwright": ">=2",
+    "eslint-plugin-vue": ">=10",
+    "jsonc-eslint-parser": ">=3",
+    "typescript": ">=5",
+    "vue-eslint-parser": ">=10"
+  },
+  "peerDependenciesMeta": {
+    "@intlify/eslint-plugin-vue-i18n": {
+      "optional": true
+    },
+    "@vitest/eslint-plugin": {
+      "optional": true
+    },
+    "eslint-plugin-better-tailwindcss": {
+      "optional": true
+    },
+    "eslint-plugin-oxlint": {
+      "optional": true
+    },
+    "eslint-plugin-playwright": {
+      "optional": true
+    },
+    "eslint-plugin-vue": {
+      "optional": true
+    },
+    "jsonc-eslint-parser": {
+      "optional": true
+    },
+    "vue-eslint-parser": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@intlify/eslint-plugin-vue-i18n": "4.5.1",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/rule-tester": "8.71.2",
+    "@vitest/eslint-plugin": "1.6.27",
+    "cspell": "9.8.0",
+    "eslint": "10.12.0",
+    "eslint-plugin-better-tailwindcss": "4.10.0",
+    "eslint-plugin-oxlint": "1.82.0",
+    "eslint-plugin-playwright": "2.12.1",
+    "eslint-plugin-vue": "10.11.1",
+    "jscpd": "5.4.1",
+    "jsonc-eslint-parser": "3.3.0",
+    "oxlint": "1.82.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "vue-eslint-parser": "10.4.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "glob": "^14.0.2",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+  }
+}
