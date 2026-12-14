@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The rule source comments state each decision and its reason in plain words. Rule behavior is unchanged.
+
 ## 0.2.0
 
 - The standard indent is one tab shown 4 columns wide. `strict()` sets `@stylistic/indent` and `vue/html-indent` to `tab`, and the editorconfig says `indent_style = tab`, `tab_width = 4`.
