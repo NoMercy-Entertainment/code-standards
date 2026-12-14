@@ -87,7 +87,7 @@
 		"id": "c.clang-format-tab",
 		"language": "c",
 		"tool": "clang-format",
-		"origin": "decided 2026-12-14: clang-format lays out C and C++ with tabs, display width 4",
+		"origin": "clang-format lays out C and C++ with tabs, display width 4",
 		"settings": [{ "file": "c/.clang-format", "contains": "UseTab: Always" }]
 	},
 	{
@@ -185,7 +185,7 @@
 		"id": "php.pint-indentation-off",
 		"language": "php",
 		"tool": "Laravel Pint",
-		"origin": "decided 2026-12-14: the laravel preset's indentation_type forces 4 spaces, so it is off",
+		"origin": "the laravel preset's indentation_type forces 4 spaces, so it is off",
 		"settings": [{ "file": "php/pint.json", "contains": "\"indentation_type\": false" }]
 	},
 	{

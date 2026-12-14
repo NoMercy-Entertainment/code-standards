@@ -223,7 +223,7 @@ The source column says why each one exists.
 | `kotlin.ktlint-gate` | kotlin | ktlint in lint.yml | `"$RUNNER_TEMP/ktlint" "**/*.kt" "**/*.kts" "!**/build/**"` | gate for the Kotlin layout rules |
 | `kotlin.detekt-gate` | kotlin | detekt in lint.yml | `run: $DETEKT_COMMAND` | gate for kotlin/detekt.yml |
 | `c.indent-tab` | c | editorconfig, read by clang-format and IDEs | `[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_style = tab` | decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs |
-| `c.clang-format-tab` | c | clang-format | `UseTab: Always` | decided 2026-12-14: clang-format lays out C and C++ with tabs, display width 4 |
+| `c.clang-format-tab` | c | clang-format | `UseTab: Always` | clang-format lays out C and C++ with tabs, display width 4 |
 | `c.clang-format-column-limit` | c | clang-format | `ColumnLimit: 100` | new: the same 100 columns as TypeScript |
 | `c.clang-tidy-checks` | c | clang-tidy | `bugprone-*,`<br>`WarningsAsErrors: '*'` | new: bug-prone and performance checks, warnings are errors |
 | `c.clang-tidy-size-limits` | c | clang-tidy readability-function-size | `- key: readability-function-size.LineThreshold`<br>`- key: readability-function-size.ParameterThreshold`<br>`- key: readability-function-size.NestingThreshold` | mirrors detekt LongMethod 40, LongParameterList 5 and NestedBlockDepth 3 (nomercy-player-kmp config/detekt/detekt.yml:44-57) |
@@ -236,6 +236,6 @@ The source column says why each one exists.
 | `all.standards-drift-check` | all | scripts/check.mjs in lint.yml | `description: Fail when the repo drifts from the standard files (scripts/check.mjs).` | keeps every repo on the standard files unchanged |
 | `php.pint-laravel-preset` | php | Laravel Pint | `"preset": "laravel",` | nomercy-tv/composer.json:60 (laravel/pint ^1.18); nomercy-tv/CLAUDE.md:16 (Laravel Pint for formatting); the repo has no pint.json, so the default laravel preset |
 | `php.indent-tab` | php | editorconfig, read by IDEs (Pint cannot enforce tabs) | `[*] indent_style = tab` | decided 2026-12-14: tabs, display width 4; nomercy-tv/.editorconfig:6-7 had 4 spaces |
-| `php.pint-indentation-off` | php | Laravel Pint | `"indentation_type": false` | decided 2026-12-14: the laravel preset's indentation_type forces 4 spaces, so it is off |
+| `php.pint-indentation-off` | php | Laravel Pint | `"indentation_type": false` | the laravel preset's indentation_type forces 4 spaces, so it is off |
 | `php.pint-gate` | php | pint --test in lint.yml | `"$RUNNER_TEMP/pint/vendor/bin/pint" --test --config pint.json` | gate for the PHP rules: a file Pint would change fails the run |
 | `php.static-analysis` | php | not enforceable by a tool: no source sets a static-analysis level, so none is standardised here | - | nomercy-tv has no PHPStan, Larastan or Psalm config (composer.json:59-65 require-dev lists none; qodana.yaml uses profile qodana.starter) |
