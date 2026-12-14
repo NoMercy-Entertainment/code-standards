@@ -9,8 +9,8 @@
 import { ESLintUtils, type TSESLint, type TSESTree } from '@typescript-eslint/utils';
 import ts from 'typescript';
 
-// Owner 2026-10-13: "don't type variables if the return type of the value matches and does not
-// change for things like this: const queries: QueryClient = useQueryClient()", and a typed
+// Decision (2026-10-13): a variable gets no type when its value already has that exact type, as in
+// `const queries: QueryClient = useQueryClient()`; the annotation only repeats. A typed
 // constant table reads `{ ... } as const satisfies Record<ReadabilityPreset, Readability>`.
 // So a `const` loses an annotation its value already has, a fixed-key table moves its annotation
 // to `as const satisfies`, and an annotation that widens or narrows a value stays.
@@ -260,7 +260,7 @@ function isModuleScope(node: TSESTree.VariableDeclarator): boolean {
 }
 
 // A constant list (`const likelyNext: readonly Route[] = [ ... ]`) states its type as
-// `[ ... ] as const satisfies readonly Route[]` (owner 2026-10-13). A mutable `T[]` stays: `as const`
+// `[ ... ] as const satisfies readonly Route[]` (decision 2026-10-13). A mutable `T[]` stays: `as const`
 // freezes the list, so code that pushes to it would break.
 function isConstantList(
 	init: TSESTree.Expression,
@@ -290,8 +290,8 @@ function holdsList(element: ts.Type, checker: ts.TypeChecker): boolean {
 		.some((field) => checker.isArrayType(checker.getTypeOfSymbol(field)));
 }
 
-// Owner 2026-10-18: "when mapping i also want you to type the return as const instead of the
-// argument". Inside an array-method callback the list types the arguments, so an argument
+// Decision (2026-10-18): in a mapping callback, the type goes on the returned value as `as const`,
+// not on the argument, because the list already types the argument. Inside an array-method callback the list types the arguments, so an argument
 // annotation goes, and the returned literal states its type as `as const satisfies T`.
 const arrayMethods = new Set([
 	'every',
@@ -410,7 +410,7 @@ function propertyName(property: TSESTree.ObjectLiteralElement): string | null {
 
 // `as const` freezes the lists the literal writes out. It loosens a literal when such a list is
 // declared mutable; a list that arrives through a spread or a variable is not frozen. An optional
-// field the literal leaves out is fine: the owner types the return, and the type check names a
+// field the literal leaves out is fine: the code types the return, and the type check names a
 // read of the dropped field.
 function loosensLiteral(
 	literal: TSESTree.Node,
@@ -726,7 +726,7 @@ export const noRedundantTypeAnnotation = ESLintUtils.RuleCreator.withoutDocs({
 			);
 
 			// A literal that `as const` would loosen or narrow (a mutable list, `''` for `string`) keeps
-			// the annotation its consumers need; the owner never accepts a bare `satisfies`.
+			// the annotation its consumers need; a bare `satisfies` is never the fix.
 			if (
 				general &&
 				(!safe || literals.some((literal) => narrowsLiteral(literal, declared, checker)))
@@ -790,7 +790,7 @@ export const noRedundantTypeAnnotation = ESLintUtils.RuleCreator.withoutDocs({
 		};
 
 		// `computed<T>(() => ({ ... }))` and `const x: Ref<T> = computed(() => ({ ... }))` name the
-		// callback's result type on the call; the owner wants it on the literal, as `as const satisfies T`.
+		// callback's result type on the call; the standard puts it on the literal, as `as const satisfies T`.
 		const callbackTargetOf = (call: TSESTree.CallExpression): CallbackTarget | null => {
 			const parent = call.parent;
 			const generic = call.typeArguments?.params.length === 1

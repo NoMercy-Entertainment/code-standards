@@ -33,7 +33,7 @@ tester.run('max-call-nesting', maxCallNesting, {
 	],
 	invalid: [
 		{
-			// The owner's example, 2026-10-13.
+			// The example behind the decision, 2026-10-13.
 			code: 'const css = `rgb(${color.map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255)).join(\' \')})`',
 			errors: [{ messageId: 'tooDeep', data: { depth: 3 } }],
 		},

@@ -35,7 +35,7 @@ tester.run('trailing-arrow-argument', trailingArrowArgument, {
 		'vi.mock(\'../client\', () => ({ client: http }))',
 		'attach(hub, handlers, () => ({\n  queries,\n  channelId: joined,\n}))',
 		'set(key, (feed) => [\n  ...feed,\n  line,\n])',
-		// Owner 2026-10-18: a literal or a single variable body stays on the arrow's line.
+		// Decision (2026-10-18): a literal or a single variable body stays on the arrow's line.
 		'usePanelState(scripts, () => false)',
 		'pick(rows, () => value)',
 		'pick(rows, (row) => row.id.value)',
@@ -73,7 +73,7 @@ tester.run('trailing-arrow-argument', trailingArrowArgument, {
 			errors: [{ messageId: 'bodyNextLine' }],
 		},
 		{
-			// Owner 2026-10-13, on `() =>` with `({` on the next line: "this is terrible for reading".
+			// Decision (2026-10-13): `() =>` with `({` on the next line is hard to read.
 			code: 'attach(hub, handlers, () =>\n  ({\n    queries,\n  }))',
 			output: 'attach(hub, handlers, () => ({\n    queries,\n  }))',
 			errors: [{ messageId: 'literalOnArrowLine' }],

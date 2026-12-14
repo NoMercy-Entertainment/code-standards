@@ -8,8 +8,8 @@
 
 import { AST_NODE_TYPES, ESLintUtils, type TSESTree } from '@typescript-eslint/utils';
 
-// Owner 2026-10-13: "lets also reduce the complexity for things like this, its a challenge to
-// parse what this does" about `Math.round(Math.min(1, Math.max(0, v)) * 255)`. A call inside a
+// Decision (2026-10-13): deeply nested calls such as `Math.round(Math.min(1, Math.max(0, v)) * 255)`
+// are hard to parse, so their complexity is reduced. A call inside a
 // call inside a call is three levels; the inner steps get a name of their own instead. A chain
 // (`a.find(x).text()`) reads left to right and is not nesting; a function argument and a named
 // object property start over; a test's `expect(...)` does not count.

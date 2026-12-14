@@ -13,9 +13,9 @@ import {
 	type TSESTree,
 } from '@typescript-eslint/utils';
 
-// Owner 2026-10-13: "if statements may only directly return void, when a value is set then i
-// want a proper codeblock, and when a value is returned i want the return on the next line
-// indented". So a bare `return`, `break` or `continue` stays on the if line, a returned or thrown
+// Decision (2026-10-13): an if statement keeps only a bare exit on its own line. Setting a value
+// needs a real block, and returning a value puts the return on the next line, indented, so the
+// shape of the body shows what it does. So a bare `return`, `break` or `continue` stays on the if line, a returned or thrown
 // value goes on the next line one level in, and every other body sits in a block. A loop body
 // always sits in a block.
 

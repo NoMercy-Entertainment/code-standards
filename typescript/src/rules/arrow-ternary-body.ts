@@ -8,7 +8,8 @@
 
 import { AST_NODE_TYPES, ESLintUtils, type TSESLint } from '@typescript-eslint/utils';
 
-// Owner 2026-10-13 called `(id) => (te(key) ? t(key) : id)` messy. So an arrow whose body is a
+// Decision (2026-10-13): an arrow with a bracketed ternary body, such as
+// `(id) => (te(key) ? t(key) : id)`, is hard to read. So an arrow whose body is a
 // ternary starts that ternary on the next line, one level in, without the wrapping brackets;
 // @stylistic/multiline-ternary then puts each branch on its own line.
 

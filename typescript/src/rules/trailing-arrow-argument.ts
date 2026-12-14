@@ -13,11 +13,11 @@ import {
 	type TSESTree,
 } from '@typescript-eslint/utils';
 
-// Owner 2026-10-13: an arrow after another call argument breaks its line, and "lets move the arrow
-// to the first line". So `setQueryData(queryKey, (current) =>` ends the line and the body starts
+// Decision (2026-10-13): an arrow after another call argument starts on the call's first line,
+// because a line break before it hides where the call begins. So `setQueryData(queryKey, (current) =>` ends the line and the body starts
 // on the next line, one level in. Only the last argument: a lone or first callback, an arrow with
 // more arguments after it, and a block body stay as they are.
-// Owner 2026-10-13, on `() =>` with `({` on the next line: "this is terrible for reading". An object
+// Decision (2026-10-13): `() =>` with `({` on the next line is hard to read. An object
 // or array body opens on the `=>` line, like a block body.
 
 function indentUnitOf(source: TSESLint.SourceCode): string {
@@ -52,7 +52,7 @@ function isTrailingArrowArgument(arrow: TSESTree.ArrowFunctionExpression): boole
 	);
 }
 
-// Owner 2026-10-18: "callbacks that return a boolean or a single variable should not linewrap".
+// Decision (2026-10-18): a callback that returns a boolean or a single variable does not wrap.
 // A literal, an identifier, or a plain `a.b.c` access has nothing to break, so it stays.
 function isBareValue(node: TSESTree.Node): boolean {
 	switch (node.type) {

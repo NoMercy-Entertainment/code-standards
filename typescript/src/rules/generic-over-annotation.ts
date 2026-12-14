@@ -9,9 +9,9 @@
 import { AST_NODE_TYPES, ESLintUtils, type TSESTree } from '@typescript-eslint/utils';
 import ts from 'typescript';
 
-// Owner 2026-10-13: "prefer const primaryRoute = computed<{ name: string; label: string } | null>(...)
-// over const primaryRoute: ComputedRef<{ name: string; label: string } | null> = computed(...)",
-// then "this is basically a use generics wherever supported". When a generic call returns the
+// Decision (2026-10-13): use generics wherever the call supports them. `computed<T>(...)` is
+// preferred over `const x: ComputedRef<T> = computed(...)`, because the type sits where the value
+// is made and the wrapper type is not repeated. When a generic call returns the
 // annotated type, the type arguments move onto the call and the annotation goes.
 
 // Vue declares these returns as conditional types, so the signature check cannot see the wrapper.

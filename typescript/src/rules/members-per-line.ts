@@ -8,9 +8,9 @@
 
 import { ESLintUtils, type TSESLint, type TSESTree } from '@typescript-eslint/utils';
 
-// Owner 2026-10-13 asked to wrap `type PanelQuery<T> = { data: ...; isPending: ...; isError: ... }`
-// into a formatted object, and preferred `return {\n ...labels,\n ...words(...),\n roles: ... }`
-// over the one-line object. An object type or object literal with this many entries or more puts
+// Decision (2026-10-13): an object with several entries, such as
+// `type PanelQuery<T> = { data: ...; isPending: ...; isError: ... }` or a returned object with
+// spreads, reads better as one entry per line than as one long line. An object type or object literal with this many entries or more puts
 // every entry on its own line, even when it fits on one.
 
 const minEntries = 3;
