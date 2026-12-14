@@ -20,9 +20,9 @@ import {
 // always sits in a block.
 
 function indentUnitOf(source: TSESLint.SourceCode): string {
-  return /^\t/m.test(source.text)
-    ? '\t'
-    : '  ';
+  return /^ +\S/m.test(source.text) && !/^\t/m.test(source.text)
+    ? '  '
+    : '\t';
 }
 
 type Shape = 'sameLine' | 'nextLine' | 'block';

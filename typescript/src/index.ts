@@ -382,7 +382,7 @@ export function strict(options: StrictOptions = {}): Linter.Config[] {
       plugins: stylisticPlugin,
       rules: {
         ...stylistic.configs.customize({
-          indent: 2,
+          indent: 'tab',
           quotes: 'single',
           semi: true,
           commaDangle: 'always-multiline',
@@ -421,7 +421,7 @@ export function strict(options: StrictOptions = {}): Linter.Config[] {
                   message: 'Name a ternary chain: move it to a computed or a function in the script.',
                 },
               ],
-              'vue/html-indent': ['error', 2],
+              'vue/html-indent': ['error', 'tab'],
               'vue/html-quotes': ['error', 'double'],
               'vue/html-closing-bracket-newline': 'error',
               'vue/html-closing-bracket-spacing': 'error',
@@ -544,7 +544,7 @@ export function strict(options: StrictOptions = {}): Linter.Config[] {
           null,
           { overrides: { '?': 'before', ':': 'before' } },
         ],
-        '@stylistic/indent': ['error', 2, { offsetTernaryExpressions: true }],
+        '@stylistic/indent': ['error', 'tab', { offsetTernaryExpressions: true }],
         'strict/arrow-ternary-body': 'error',
         'strict/body-shape': 'error',
         'strict/trailing-arrow-argument': 'error',

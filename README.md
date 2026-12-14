@@ -17,6 +17,10 @@ It holds the config files for C#, Kotlin, TypeScript, C and shell, a reusable CI
 | `RULES.md` | every rule and how it is enforced |
 | `.github/workflows/lint.yml` | the reusable lint workflow |
 
+## Indent
+
+One tab, shown 4 columns wide, in every format that allows tabs (decided 2026-12-14). YAML and Markdown use 4 spaces, because YAML forbids tabs and Markdown renders them as code blocks.
+
 ## What a repo gets
 
 | Language | Standard files | Enforced by |
@@ -90,7 +94,7 @@ Every job ends by failing when the run left a file in the working tree.
 | Kotlin | `ktlint "**/*.kt" "**/*.kts"`, then `./gradlew detekt` |
 | TypeScript | `npm run lint` and `npm run typecheck` |
 | C and C++ | `clang-format --dry-run --Werror <files>` and `clang-tidy <files>` |
-| Shell | `shellcheck <files>` and `shfmt -d <files>` |
+| Shell | `shellcheck <files>` and `shfmt -i 0 -d <files>` |
 
 ## Where each rule came from
 

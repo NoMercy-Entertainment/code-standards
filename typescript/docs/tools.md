@@ -56,8 +56,9 @@ It applies to `js`, `jsx`, `mjs`, `cjs`, `ts`, `tsx`, `mts`, `cts`, `vue`, `css`
 | Key                        | Value    |
 | -------------------------- | -------- |
 | `charset`                  | `utf-8`  |
-| `indent_style`             | `space`  |
-| `indent_size`              | `2`      |
+| `indent_style`             | `tab`    |
+| `indent_size`              | `tab`    |
+| `tab_width`                | `4`      |
 | `end_of_line`              | `lf`     |
 | `insert_final_newline`     | `true`   |
 | `trim_trailing_whitespace` | `true`   |

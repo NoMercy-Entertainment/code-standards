@@ -64,7 +64,7 @@ tester.run('trailing-arrow-argument', trailingArrowArgument, {
     },
     {
       code: 'pick(rows, () => this.value)',
-      output: 'pick(rows, () =>\n  this.value)',
+      output: 'pick(rows, () =>\n\tthis.value)',
       errors: [{ messageId: 'bodyNextLine' }],
     },
     {

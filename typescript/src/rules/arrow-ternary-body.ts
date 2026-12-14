@@ -13,9 +13,9 @@ import { AST_NODE_TYPES, ESLintUtils, type TSESLint } from '@typescript-eslint/u
 // @stylistic/multiline-ternary then puts each branch on its own line.
 
 function indentUnitOf(source: TSESLint.SourceCode): string {
-  return /^\t/m.test(source.text)
-    ? '\t'
-    : '  ';
+  return /^ +\S/m.test(source.text) && !/^\t/m.test(source.text)
+    ? '  '
+    : '\t';
 }
 
 function lineIndent(source: TSESLint.SourceCode, line: number): string {

@@ -16,9 +16,9 @@ import { ESLintUtils, type TSESLint, type TSESTree } from '@typescript-eslint/ut
 const minEntries = 3;
 
 function indentUnitOf(source: TSESLint.SourceCode): string {
-  return /^\t/m.test(source.text)
-    ? '\t'
-    : '  ';
+  return /^ +\S/m.test(source.text) && !/^\t/m.test(source.text)
+    ? '  '
+    : '\t';
 }
 
 type Braced = TSESTree.ObjectExpression | TSESTree.TSTypeLiteral;

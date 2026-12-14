@@ -199,6 +199,6 @@ jobs:
       - name: shellcheck
         run: git ls-files '*.sh' '*.bash' | xargs -r shellcheck
       - name: shfmt
-        run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -d
+        run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -i 0 -d
       - name: Working tree is clean
         run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }

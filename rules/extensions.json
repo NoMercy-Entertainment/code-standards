@@ -21,11 +21,18 @@
     "settings": [{ "file": ".github/workflows/lint.yml", "contains": "dotnet format whitespace" }]
   },
   {
-    "id": "kotlin.indent-4",
+    "id": "markdown.yaml-indent-4-spaces",
+    "language": "markdown",
+    "tool": "editorconfig",
+    "origin": "decided 2026-12-14: YAML allows no tabs and Markdown renders them as code blocks, so both use 4 spaces",
+    "settings": [{ "file": ".editorconfig", "section": "markdown", "key": "indent_size" }]
+  },
+  {
+    "id": "kotlin.indent-tab",
     "language": "kotlin",
     "tool": "editorconfig, read by ktlint",
-    "origin": "no source states it; observed in the player-kmp sources (ContractFixture.kt:34)",
-    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "indent_size" }]
+    "origin": "decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs",
+    "settings": [{ "file": ".editorconfig", "section": "kotlin", "key": "indent_style" }]
   },
   {
     "id": "kotlin.ktlint-official-style",
@@ -70,18 +77,18 @@
     "settings": [{ "file": ".github/workflows/lint.yml", "contains": "$DETEKT_COMMAND" }]
   },
   {
-    "id": "c.indent-4",
+    "id": "c.indent-tab",
     "language": "c",
     "tool": "editorconfig, read by clang-format and IDEs",
-    "origin": "the C and C++ extensions sit in the 4-space glob of nomercy-media-server .editorconfig:1-4",
-    "settings": [{ "file": ".editorconfig", "section": "c", "key": "indent_size" }]
+    "origin": "decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs",
+    "settings": [{ "file": ".editorconfig", "section": "c", "key": "indent_style" }]
   },
   {
-    "id": "c.clang-format-indent",
+    "id": "c.clang-format-tab",
     "language": "c",
     "tool": "clang-format",
-    "origin": "new: layout for C and C++ in the same 4 spaces as C#",
-    "settings": [{ "file": "c/.clang-format", "contains": "IndentWidth: 4" }]
+    "origin": "decided 2026-12-14: clang-format lays out C and C++ with tabs, display width 4",
+    "settings": [{ "file": "c/.clang-format", "contains": "UseTab: Always" }]
   },
   {
     "id": "c.clang-format-column-limit",
@@ -119,11 +126,11 @@
     "settings": [{ "file": ".github/workflows/lint.yml", "contains": "clang-format --dry-run --Werror" }]
   },
   {
-    "id": "shell.indent-2",
+    "id": "shell.indent-tab",
     "language": "shell",
     "tool": "editorconfig, read by shfmt",
-    "origin": "no source states it; the same 2 spaces as YAML and TypeScript",
-    "settings": [{ "file": ".editorconfig", "section": "shell", "key": "indent_size" }]
+    "origin": "decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs",
+    "settings": [{ "file": ".editorconfig", "section": "shell", "key": "indent_style" }]
   },
   {
     "id": "shell.shellcheck",
@@ -144,7 +151,7 @@
     "language": "shell",
     "tool": "shfmt in lint.yml",
     "origin": "new: layout for bash scripts, read from .editorconfig",
-    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "shfmt -d" }]
+    "settings": [{ "file": ".github/workflows/lint.yml", "contains": "shfmt -i 0 -d" }]
   },
   {
     "id": "typescript.lint-gate",

@@ -147,7 +147,7 @@ A source is `<repo>/<file>:<line>`. A rule found in several files lists each one
 | `ts.eslint.@intlify/vue-i18n/no-missing-keys` | typescript | @nomercy-entertainment/strict-typescript | `'@intlify/vue-i18n/no-missing-keys': 'error',` | nomnomzbot/dashboard/eslint.config.ts:93; code-standards/typescript/src/index.ts:177 |
 | `ts.eslint.@intlify/vue-i18n/no-raw-text` | typescript | @nomercy-entertainment/strict-typescript | `'@intlify/vue-i18n/no-raw-text': 'error',` | nomnomzbot/dashboard/eslint.config.ts:94; code-standards/typescript/src/index.ts:178 |
 | `ts.eslint.@intlify/vue-i18n/no-v-html` | typescript | @nomercy-entertainment/strict-typescript | `'@intlify/vue-i18n/no-v-html': 'error',` | nomnomzbot/dashboard/eslint.config.ts:95; code-standards/typescript/src/index.ts:179 |
-| `ts.eslint.@stylistic/indent` | typescript | @nomercy-entertainment/strict-typescript | `'@stylistic/indent': ['error', 2, { offsetTernaryExpressions: true }],` | nomnomzbot/dashboard/eslint.config.ts:331; code-standards/typescript/src/index.ts:547 |
+| `ts.eslint.@stylistic/indent` | typescript | @nomercy-entertainment/strict-typescript | `'@stylistic/indent': ['error', 'tab', { offsetTernaryExpressions: true }],` | nomnomzbot/dashboard/eslint.config.ts:331; code-standards/typescript/src/index.ts:547 |
 | `ts.eslint.@stylistic/max-len` | typescript | @nomercy-entertainment/strict-typescript | `'@stylistic/max-len': [` | nomnomzbot/dashboard/eslint.config.ts:231; code-standards/typescript/src/index.ts:395 |
 | `ts.eslint.@stylistic/multiline-ternary` | typescript | @nomercy-entertainment/strict-typescript | `'@stylistic/multiline-ternary': ['error', 'always'],` | nomnomzbot/dashboard/eslint.config.ts:325; code-standards/typescript/src/index.ts:541 |
 | `ts.eslint.@stylistic/operator-linebreak` | typescript | @nomercy-entertainment/strict-typescript | `'@stylistic/operator-linebreak': [` | nomnomzbot/dashboard/eslint.config.ts:326; code-standards/typescript/src/index.ts:542 |
@@ -161,7 +161,7 @@ A source is `<repo>/<file>:<line>`. A rule found in several files lists each one
 | `ts.eslint.unused-imports/no-unused-vars` | typescript | @nomercy-entertainment/strict-typescript | `'unused-imports/no-unused-vars': [` | nomnomzbot/dashboard/eslint.config.ts:181; code-standards/typescript/src/index.ts:335 |
 | `ts.eslint.vue/html-closing-bracket-newline` | typescript | @nomercy-entertainment/strict-typescript | `'vue/html-closing-bracket-newline': 'error',` | nomnomzbot/dashboard/eslint.config.ts:263; code-standards/typescript/src/index.ts:426 |
 | `ts.eslint.vue/html-closing-bracket-spacing` | typescript | @nomercy-entertainment/strict-typescript | `'vue/html-closing-bracket-spacing': 'error',` | nomnomzbot/dashboard/eslint.config.ts:264; code-standards/typescript/src/index.ts:427 |
-| `ts.eslint.vue/html-indent` | typescript | @nomercy-entertainment/strict-typescript | `'vue/html-indent': ['error', 2],` | nomnomzbot/dashboard/eslint.config.ts:261; code-standards/typescript/src/index.ts:424 |
+| `ts.eslint.vue/html-indent` | typescript | @nomercy-entertainment/strict-typescript | `'vue/html-indent': ['error', 'tab'],` | nomnomzbot/dashboard/eslint.config.ts:261; code-standards/typescript/src/index.ts:424 |
 | `ts.eslint.vue/html-quotes` | typescript | @nomercy-entertainment/strict-typescript | `'vue/html-quotes': ['error', 'double'],` | nomnomzbot/dashboard/eslint.config.ts:262; code-standards/typescript/src/index.ts:425 |
 | `ts.eslint.vue/max-attributes-per-line` | typescript | @nomercy-entertainment/strict-typescript | `'vue/max-attributes-per-line': ['error', { singleline: { max: 4 }, multiline: { max: 1 } }],` | nomnomzbot/dashboard/eslint.config.ts:267; code-standards/typescript/src/index.ts:430 |
 | `ts.eslint.vue/max-len` | typescript | @nomercy-entertainment/strict-typescript | `'vue/max-len': [` | nomnomzbot/dashboard/eslint.config.ts:268; code-standards/typescript/src/index.ts:431 |
@@ -192,21 +192,21 @@ A source is `<repo>/<file>:<line>`. A rule found in several files lists each one
 | `ws.all.end_of_line` | all | editorconfig | `[*] end_of_line = lf` | nomnomzbot/server/.editorconfig:8; nomercy-player-kmp/.editorconfig:5 |
 | `ws.all.insert_final_newline` | all | editorconfig | `[*] insert_final_newline = true` | nomercy-player-kmp/.editorconfig:6 |
 | `ws.all.trim_trailing_whitespace` | all | editorconfig | `[*] trim_trailing_whitespace = true` | nomercy-player-kmp/.editorconfig:7 |
-| `ws.csharp.indent_size` | csharp | editorconfig | `[*.{cs,csx,razor,cshtml,xaml,axaml,xsd,resx,csproj,props,targets}] indent_size = 4`<br>`[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_size = 4` | nomnomzbot/server/.editorconfig:4; nomercy-media-server/.editorconfig:3 |
-| `ws.csharp.indent_style` | csharp | editorconfig | `[*.{cs,csx,razor,cshtml,xaml,axaml,xsd,resx,csproj,props,targets}] indent_style = space`<br>`[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_style = space` | nomnomzbot/server/.editorconfig:3; nomercy-media-server/.editorconfig:2 |
+| `ws.csharp.indent_size` | csharp | editorconfig | `[*.{cs,csx,razor,cshtml,xaml,axaml,xsd,resx,csproj,props,targets}] indent_size = tab`<br>`[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_size = tab` | nomnomzbot/server/.editorconfig:4; nomercy-media-server/.editorconfig:3 |
+| `ws.csharp.indent_style` | csharp | editorconfig | `[*.{cs,csx,razor,cshtml,xaml,axaml,xsd,resx,csproj,props,targets}] indent_style = tab`<br>`[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_style = tab` | nomnomzbot/server/.editorconfig:3; nomercy-media-server/.editorconfig:2 |
 | `ws.csharp.tab_width` | csharp | editorconfig | `[*.{cs,csx,razor,cshtml,xaml,axaml,xsd,resx,csproj,props,targets}] tab_width = 4`<br>`[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] tab_width = 4` | nomnomzbot/server/.editorconfig:5; nomercy-media-server/.editorconfig:4 |
 | `ws.markdown.trim_trailing_whitespace` | markdown | editorconfig | `[*.md] trim_trailing_whitespace = false` | nomercy-player-kmp/.editorconfig:15 |
 | `ws.typescript.charset` | typescript | editorconfig | `[*] charset = utf-8` | nomnomzbot/dashboard/.editorconfig:2; code-standards/typescript/.editorconfig:2 |
 | `ws.typescript.end_of_line` | typescript | editorconfig | `[*] end_of_line = lf` | nomnomzbot/dashboard/.editorconfig:7; code-standards/typescript/.editorconfig:7 |
-| `ws.typescript.indent_size` | typescript | editorconfig | `[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl,json,html,yml,yaml}] indent_size = 2` | nomnomzbot/dashboard/.editorconfig:3; nomercy-player-kmp/.editorconfig:11; code-standards/typescript/.editorconfig:3 |
-| `ws.typescript.indent_style` | typescript | editorconfig | `[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl,json,html,yml,yaml}] indent_style = space` | nomnomzbot/dashboard/.editorconfig:4; nomercy-player-kmp/.editorconfig:10; code-standards/typescript/.editorconfig:4 |
+| `ws.typescript.indent_size` | typescript | editorconfig | `[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl,json,html}] indent_size = tab` | nomnomzbot/dashboard/.editorconfig:3; nomercy-player-kmp/.editorconfig:11; code-standards/typescript/.editorconfig:3 |
+| `ws.typescript.indent_style` | typescript | editorconfig | `[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl,json,html}] indent_style = tab` | nomnomzbot/dashboard/.editorconfig:4; nomercy-player-kmp/.editorconfig:10; code-standards/typescript/.editorconfig:4 |
 | `ws.typescript.insert_final_newline` | typescript | editorconfig | `[*] insert_final_newline = true` | nomnomzbot/dashboard/.editorconfig:5; code-standards/typescript/.editorconfig:5 |
-| `ws.typescript.max_line_length` | typescript | editorconfig | `[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl,json,html,yml,yaml}] max_line_length = 100` | nomnomzbot/dashboard/.editorconfig:8; nomercy-player-kmp/.editorconfig:12; code-standards/typescript/.editorconfig:8 |
+| `ws.typescript.max_line_length` | typescript | editorconfig | `[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,scss,sass,less,styl,json,html}] max_line_length = 100` | nomnomzbot/dashboard/.editorconfig:8; nomercy-player-kmp/.editorconfig:12; code-standards/typescript/.editorconfig:8 |
 | `ws.typescript.trim_trailing_whitespace` | typescript | editorconfig | `[*] trim_trailing_whitespace = true` | nomnomzbot/dashboard/.editorconfig:6; code-standards/typescript/.editorconfig:6 |
 
 ## Rules added by this repo
 
-22 rules for the languages and gates the sources do not cover.
+23 rules for the languages and gates the sources do not cover.
 The source column says why each one exists.
 
 | Id | Language | Enforced by | Setting | Source |
@@ -214,22 +214,23 @@ The source column says why each one exists.
 | `csharp.file-scoped-namespaces` | csharp | Roslyn IDE0161 | `dotnet_diagnostic.IDE0161.severity = error` | part of the Code Quality Bar bullet "Match the surrounding code" |
 | `csharp.build-enforces-style` | csharp | dotnet build in lint.yml | `run: dotnet build $SOLUTION --no-incremental` | gate for the C# rules: EnforceCodeStyleInBuild makes the build report them |
 | `csharp.format-gate` | csharp | dotnet format in lint.yml | `run: dotnet format whitespace $SOLUTION --verify-no-changes --no-restore` | gate for the C# rules: a file that needs a fix fails the run |
-| `kotlin.indent-4` | kotlin | editorconfig, read by ktlint | `[*.{kt,kts}] indent_size = 4` | no source states it; observed in the player-kmp sources (ContractFixture.kt:34) |
+| `markdown.yaml-indent-4-spaces` | markdown | editorconfig | `[*.{yml,yaml,md}] indent_size = 4` | decided 2026-12-14: YAML allows no tabs and Markdown renders them as code blocks, so both use 4 spaces |
+| `kotlin.indent-tab` | kotlin | editorconfig, read by ktlint | `[*.{kt,kts}] indent_style = tab` | decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs |
 | `kotlin.ktlint-official-style` | kotlin | ktlint | `[*.{kt,kts}] ktlint_code_style = ktlint_official` | new: the sources carry detekt only; ktlint adds layout |
 | `kotlin.ktlint-max-line-length` | kotlin | ktlint | `[*.{kt,kts}] max_line_length = 120` | new: Kotlin lines run longer than the 100 columns of TypeScript |
 | `kotlin.ktlint-trailing-commas` | kotlin | ktlint | `[*.{kt,kts}] ij_kotlin_allow_trailing_comma = true` | new: matches the trailing commas the TypeScript preset requires |
 | `kotlin.ktlint-composable-names` | kotlin | ktlint | `[*.{kt,kts}] ktlint_function_naming_ignore_when_annotated_with = Composable` | mirrors the Composable exemption of detekt FunctionNaming (nomercy-player-kmp config/detekt/detekt.yml:146) |
 | `kotlin.ktlint-gate` | kotlin | ktlint in lint.yml | `./ktlint "**/*.kt" "**/*.kts" "!**/build/**"` | gate for the Kotlin layout rules |
 | `kotlin.detekt-gate` | kotlin | detekt in lint.yml | `run: $DETEKT_COMMAND` | gate for kotlin/detekt.yml |
-| `c.indent-4` | c | editorconfig, read by clang-format and IDEs | `[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_size = 4` | the C and C++ extensions sit in the 4-space glob of nomercy-media-server .editorconfig:1-4 |
-| `c.clang-format-indent` | c | clang-format | `IndentWidth: 4` | new: layout for C and C++ in the same 4 spaces as C# |
+| `c.indent-tab` | c | editorconfig, read by clang-format and IDEs | `[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}] indent_style = tab` | decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs |
+| `c.clang-format-tab` | c | clang-format | `UseTab: Always` | decided 2026-12-14: clang-format lays out C and C++ with tabs, display width 4 |
 | `c.clang-format-column-limit` | c | clang-format | `ColumnLimit: 100` | new: the same 100 columns as TypeScript |
 | `c.clang-tidy-checks` | c | clang-tidy | `bugprone-*,`<br>`WarningsAsErrors: '*'` | new: bug-prone and performance checks, warnings are errors |
 | `c.clang-tidy-size-limits` | c | clang-tidy readability-function-size | `- key: readability-function-size.LineThreshold`<br>`- key: readability-function-size.ParameterThreshold`<br>`- key: readability-function-size.NestingThreshold` | mirrors detekt LongMethod 40, LongParameterList 5 and NestedBlockDepth 3 (nomercy-player-kmp config/detekt/detekt.yml:44-57) |
 | `c.gate` | c | clang-format and clang-tidy in lint.yml | `run: git ls-files '*.c' '*.cc' '*.cpp' '*.cxx' '*.h' '*.hh' '*.hpp' '*.hxx' | xargs -r clang-format --dry-run --Werror` | gate for the C rules |
-| `shell.indent-2` | shell | editorconfig, read by shfmt | `[*.{sh,bash}] indent_size = 2` | no source states it; the same 2 spaces as YAML and TypeScript |
+| `shell.indent-tab` | shell | editorconfig, read by shfmt | `[*.{sh,bash}] indent_style = tab` | decided 2026-12-14: tabs, display width 4, everywhere a format allows tabs |
 | `shell.shellcheck` | shell | shellcheck | `shell=bash` | new: static checks for bash scripts |
 | `shell.shellcheck-optional-checks` | shell | shellcheck | `enable=require-double-brackets` | new: the optional checks that catch unquoted and unassigned variables |
-| `shell.shfmt` | shell | shfmt in lint.yml | `run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -d` | new: layout for bash scripts, read from .editorconfig |
+| `shell.shfmt` | shell | shfmt in lint.yml | `run: git ls-files '*.sh' '*.bash' | xargs -r shfmt -i 0 -d` | new: layout for bash scripts, read from .editorconfig |
 | `typescript.lint-gate` | typescript | npm run lint and npm run typecheck in lint.yml | `npm) npm run lint ;;` | gate for the strict-typescript rules; the repo's own scripts run the package |
 | `all.standards-drift-check` | all | scripts/check.mjs in lint.yml | `description: Fail when the repo drifts from the standard files (scripts/check.mjs).` | keeps every repo on the standard files unchanged |

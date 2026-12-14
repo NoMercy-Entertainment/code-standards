@@ -3,5 +3,5 @@ defineOptions({ name: 'GoodI18n' });
 </script>
 
 <template>
-  <p>{{ $t('hello') }}</p>
+	<p>{{ $t('hello') }}</p>
 </template>

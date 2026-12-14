@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The standard indent is one tab shown 4 columns wide. `strict()` sets `@stylistic/indent` and `vue/html-indent` to `tab`, and the editorconfig says `indent_style = tab`, `tab_width = 4`.
+- The four fixing rules indent with a tab unless the file is already indented with spaces. Before, they wrote two spaces into a file with no indent.
+
 ## 0.2.0
 
 - The package moved into the code-standards repo (`typescript/`) with its history. The npm name and every export are unchanged.

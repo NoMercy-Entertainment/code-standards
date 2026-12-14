@@ -130,7 +130,7 @@ They live under the plugin name `strict`, for example `strict/body-shape`.
 | [`strict/no-unknown-cast`](docs/rules/no-unknown-cast.md) | `as unknown as T` with no comment that says why. | No |
 | [`strict/trailing-arrow-argument`](docs/rules/trailing-arrow-argument.md) | An arrow after another argument that starts its body on the arrow line. | Yes |
 
-Around the rules, `strict()` also sets the typescript-eslint recommended config, unused-import removal, the stylistic format rules (2 spaces, single quotes, semicolons, 100 columns), blank-line padding, and the restricted-syntax checks behind the `merge` and `keysOf` messages.
+Around the rules, `strict()` also sets the typescript-eslint recommended config, unused-import removal, the stylistic format rules (tabs shown 4 wide, single quotes, semicolons, 100 columns), blank-line padding, and the restricted-syntax checks behind the `merge` and `keysOf` messages.
 
 ## Tool configs
 
@@ -139,7 +139,7 @@ Around the rules, `strict()` also sets the typescript-eslint recommended config,
 | `oxlintrc.json`  | oxlint  | The `correctness` category as errors.                                |
 | `cspell.json`    | cspell  | American English: flags British spellings and suggests the American one. |
 | `jscpd.json`     | jscpd   | Duplicate-code limits: 40 tokens, a 2.42 percent threshold.          |
-| `.editorconfig`  | editors | Two spaces, LF line ends, 100 columns.                               |
+| `.editorconfig`  | editors | Tabs shown 4 wide, LF line ends, 100 columns.                        |
 
 Details and commands: [tool configs](docs/tools.md). The tsconfig presets and every flag they set: [tsconfig presets](docs/tsconfig.md).
 

@@ -59,7 +59,7 @@ function readPackage(dir: string) {
 }
 
 function writeJson(dir: string, file: string, value: object): void {
-  fs.writeFileSync(path.join(dir, file), `${JSON.stringify(value, null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, file), `${JSON.stringify(value, null, '\t')}\n`);
 }
 
 function git(cwd: string, args: string[]): { status: number | null; stdout: string } {
@@ -264,11 +264,11 @@ function init(cwd: string, flags: string[], log: string[]): void {
 
   const extend = `${packageName}/tsconfig/${preset}.json`;
 
-  writeNew(cwd, 'tsconfig.json', `${JSON.stringify({ extends: extend, include: ['src'] }, null, 2)}\n`, log, `"extends": "${extend}"`);
+  writeNew(cwd, 'tsconfig.json', `${JSON.stringify({ extends: extend, include: ['src'] }, null, '\t')}\n`, log, `"extends": "${extend}"`);
   copyFromPackage(cwd, '.editorconfig', '.editorconfig', log);
 
   const cspellFile = firstExisting(cwd, cspellConfigs);
-  const cspellImport = `${JSON.stringify({ import: [`${packageName}/cspell.json`] }, null, 2)}\n`;
+  const cspellImport = `${JSON.stringify({ import: [`${packageName}/cspell.json`] }, null, '\t')}\n`;
 
   if (cspellFile === undefined) {
     writeNew(cwd, 'cspell.json', cspellImport, log, '');

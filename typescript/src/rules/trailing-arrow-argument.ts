@@ -21,9 +21,9 @@ import {
 // or array body opens on the `=>` line, like a block body.
 
 function indentUnitOf(source: TSESLint.SourceCode): string {
-  return /^\t/m.test(source.text)
-    ? '\t'
-    : '  ';
+  return /^ +\S/m.test(source.text) && !/^\t/m.test(source.text)
+    ? '  '
+    : '\t';
 }
 
 function lineIndent(source: TSESLint.SourceCode, line: number): string {

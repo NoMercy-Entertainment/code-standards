@@ -7,7 +7,7 @@
 // -----------------------------------------------------------------------------
 
 export function stop(value: number) {
-  debugger;
+	debugger;
 
-  return value;
+	return value;
 }

@@ -3,5 +3,5 @@ defineOptions({ name: 'GoodTailwind' });
 </script>
 
 <template>
-  <div class="size-4" />
+	<div class="size-4" />
 </template>

@@ -7,16 +7,16 @@
 // -----------------------------------------------------------------------------
 
 export function loose(key: string, left: number[], right: number[], free: unknown) {
-  const table = { a: 1 };
-  const picked = key as keyof typeof table;
-  const joined = [...left, ...right];
+	const table = { a: 1 };
+	const picked = key as keyof typeof table;
+	const joined = [...left, ...right];
 
-  return [picked, joined, free];
+	return [picked, joined, free];
 }
 
 export function looseCasts(free: unknown) {
-  const shape = { a: 1 } as { a: number };
-  const text = free as unknown as string;
+	const shape = { a: 1 } as { a: number };
+	const text = free as unknown as string;
 
-  return [shape, text];
+	return [shape, text];
 }

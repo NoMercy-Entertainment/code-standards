@@ -192,7 +192,7 @@ function extractEslint(text, file, book) {
   const preset = /configs\.customize\(/.exec(text);
 
   if (preset !== null) {
-    book.add({ id: 'ts.stylistic-preset', language: 'typescript', kind: 'eslint', title: 'Stylistic preset: 2 spaces, single quotes, semicolons, trailing commas' }, file, lineOf(text, preset.index));
+    book.add({ id: 'ts.stylistic-preset', language: 'typescript', kind: 'eslint', title: 'Stylistic preset: tabs, single quotes, semicolons, trailing commas' }, file, lineOf(text, preset.index));
   }
 }
 

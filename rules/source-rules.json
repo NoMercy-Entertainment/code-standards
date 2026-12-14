@@ -2265,7 +2265,7 @@
       "id": "ts.stylistic-preset",
       "language": "typescript",
       "kind": "eslint",
-      "title": "Stylistic preset: 2 spaces, single quotes, semicolons, trailing commas",
+      "title": "Stylistic preset: tabs, single quotes, semicolons, trailing commas",
       "sources": [
         {
           "file": "nomnomzbot/dashboard/eslint.config.ts",

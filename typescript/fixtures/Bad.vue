@@ -5,5 +5,5 @@ const level = 2;
 </script>
 
 <template>
-  <p>{{ level > 1 ? level > 2 ? 'high' : 'mid' : 'low' }}</p>
+	<p>{{ level > 1 ? level > 2 ? 'high' : 'mid' : 'low' }}</p>
 </template>

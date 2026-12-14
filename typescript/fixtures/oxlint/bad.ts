@@ -7,9 +7,9 @@
 // -----------------------------------------------------------------------------
 
 export class Holder {
-  grab() {
-    const self = this;
+	grab() {
+		const self = this;
 
-    return self;
-  }
+		return self;
+	}
 }

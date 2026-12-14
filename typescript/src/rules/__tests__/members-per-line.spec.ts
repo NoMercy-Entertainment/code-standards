@@ -37,7 +37,7 @@ tester.run('members-per-line', membersPerLine, {
     },
     {
       code: 'type Query<T> = { data: T; isPending: boolean; isError: boolean }',
-      output: 'type Query<T> = {\n  data: T;\n  isPending: boolean;\n  isError: boolean;\n}',
+      output: 'type Query<T> = {\n\tdata: T;\n\tisPending: boolean;\n\tisError: boolean;\n}',
       errors: [{ messageId: 'perLine' }],
     },
     {

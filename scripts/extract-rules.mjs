@@ -43,7 +43,7 @@ function main(argv) {
     const config = JSON.parse(fs.readFileSync(sources, 'utf8'));
     const rules = extractRules(config, roots);
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-    fs.writeFileSync(out, `${JSON.stringify({ count: rules.length, rules }, null, 2)}\n`);
+    fs.writeFileSync(out, `${JSON.stringify({ count: rules.length, rules }, null, '\t')}\n`);
     console.log(`extracted: ${rules.length} rules`);
 
     return 0;
