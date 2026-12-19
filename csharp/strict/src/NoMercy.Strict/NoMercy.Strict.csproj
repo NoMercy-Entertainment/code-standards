@@ -23,7 +23,7 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The feed links a package to the repo in this URL; the server's workflow token reads it only when this is the server repo. -->
-    <RepositoryUrl>https://github.com/NoMercy-Entertainment/nomercy-media-server</RepositoryUrl>
+    <RepositoryUrl>https://github.com/NoMercy-Entertainment/code-standards</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 

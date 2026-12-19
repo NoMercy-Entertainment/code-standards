@@ -18,7 +18,7 @@
 		<Description>Counts the NoMercy.Strict findings of a C# build, for all files, a file list or a branch. Runs with the .NET SDK alone.</Description>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<RepositoryUrl>https://github.com/NoMercy-Entertainment/nomercy-media-server</RepositoryUrl>
+		<RepositoryUrl>https://github.com/NoMercy-Entertainment/code-standards</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 	</PropertyGroup>
 
