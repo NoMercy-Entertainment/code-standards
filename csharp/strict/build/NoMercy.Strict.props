@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    The build settings of NoMercy strict C#. A project that references NoMercy.Strict gets them by import.
+    A project may not switch one off; a setting that is wrong is fixed here.
+  -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!--
+    Old code is counted, not broken. A repo with code from before these rules sets NoMercyStrictCounted in its
+    Directory.Build.props: the house rules stay warnings there and tools/strict-count.mjs holds the count down.
+  -->
+  <PropertyGroup Condition="'$(NoMercyStrictCounted)' == 'true'">
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NMS101;NMS103;NMS104;NMS105;NMS106;NMS107;NMS108;NMS109</WarningsNotAsErrors>
+  </PropertyGroup>
+</Project>

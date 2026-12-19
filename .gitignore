@@ -2,3 +2,8 @@ typescript/dist/
 node_modules/
 *.log
 .code-standards/
+csharp/**/bin/
+csharp/**/obj/
+csharp/out/
+csharp/artifacts/
+*.nupkg

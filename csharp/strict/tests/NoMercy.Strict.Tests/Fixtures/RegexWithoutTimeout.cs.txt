@@ -1,0 +1,11 @@
+using System.Text.RegularExpressions;
+
+public static class Sample
+{
+    public static bool Run(string text)
+    {
+        Regex made = {|NMS108:new Regex("a+")|};
+        Regex target = {|NMS108:new("b+", RegexOptions.None)|};
+        return made.IsMatch(text) && target.IsMatch(text) && {|NMS108:Regex.IsMatch(text, "c+")|};
+    }
+}
