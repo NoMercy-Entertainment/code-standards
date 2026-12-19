@@ -12,7 +12,7 @@
 
   <!--
     Old code is counted, not broken. A repo with code from before these rules sets NoMercyStrictCounted in its
-    Directory.Build.props: the house rules stay warnings there and tools/strict-count.mjs holds the count down.
+    Directory.Build.props: the house rules stay warnings there and the NoMercy.Strict.Count tool (dotnet strict-count) holds the count down.
   -->
   <PropertyGroup Condition="'$(NoMercyStrictCounted)' == 'true'">
     <WarningsNotAsErrors>$(WarningsNotAsErrors);NMS101;NMS103;NMS104;NMS105;NMS106;NMS107;NMS108;NMS109</WarningsNotAsErrors>

@@ -53,22 +53,33 @@ A repo with code from before these rules sets one property in its `Directory.Bui
 <NoMercyStrictCounted>true</NoMercyStrictCounted>
 ```
 
-The rules NMS101 to NMS109 are then warnings in that repo. The count tool reads them:
+The rules NMS101 to NMS109 are then warnings in that repo. The count tool reads them.
+It is a .NET tool: the .NET SDK is all you need.
 
 ```bash
-node tools/strict-count.mjs --project App.sln                       # every finding
-node tools/strict-count.mjs --project App.sln --files changed.txt   # only the files in the list
-node tools/strict-count.mjs --project App.sln --branch origin/main  # only the .cs files changed since the ref
-node tools/strict-count.mjs --log build.log --max 120               # a build log that exists; exit 1 above 120
+dotnet new tool-manifest                    # once per repo
+dotnet tool install NoMercy.Strict.Count
 ```
 
+```bash
+dotnet strict-count --project App.sln                       # every finding
+dotnet strict-count --project App.sln --files changed.txt   # only the files in the list
+dotnet strict-count --project App.sln --branch origin/main  # only the .cs files changed since the ref
+dotnet strict-count --log build.log --max 120               # a build log that exists; exit 1 above 120
+```
+
+Every flag takes a value. `--project` builds the project itself; `--log` reads a build log that exists and wins over `--project`.
+`--files` wins over `--branch`.
 It prints the count per rule and the total. A gate holds the total with `--max`; the number only goes down.
+Exit codes: 0 ok, 1 above `--max` or an unreadable input, 2 neither `--project` nor `--log`.
 
 ## Work on it
 
 ```bash
 dotnet test tests/NoMercy.Strict.Tests
+dotnet test tests/NoMercy.Strict.Count.Tests
 dotnet pack src/NoMercy.Strict -c Release -o out
+dotnet pack src/NoMercy.Strict.Count -c Release -o out
 ```
 
-Each rule has a test in `tests/NoMercy.Strict.Tests`.
+Each rule has a test in `tests/NoMercy.Strict.Tests`. The count tool has its tests in `tests/NoMercy.Strict.Count.Tests`.

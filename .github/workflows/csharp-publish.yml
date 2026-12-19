@@ -1,6 +1,6 @@
 name: csharp-publish
 
-# Publishes NoMercy.Strict from csharp/ to NuGet when a GitHub Release is created.
+# Publishes NoMercy.Strict and NoMercy.Strict.Count from csharp/ to NuGet when a GitHub Release is created.
 # NuGet trusted publishing: the nuget.org policy names this repo and this file.
 on:
     release:
@@ -29,8 +29,13 @@ jobs:
             - name: Test
               run: dotnet test tests/NoMercy.Strict.Tests/NoMercy.Strict.Tests.csproj --configuration Release
 
+            - name: Count tool tests
+              run: dotnet test tests/NoMercy.Strict.Count.Tests/NoMercy.Strict.Count.Tests.csproj --configuration Release
+
             - name: Pack
-              run: dotnet pack src/NoMercy.Strict/NoMercy.Strict.csproj --configuration Release --output ./artifacts
+              run: |
+                  dotnet pack src/NoMercy.Strict/NoMercy.Strict.csproj --configuration Release --output ./artifacts
+                  dotnet pack src/NoMercy.Strict.Count/NoMercy.Strict.Count.csproj --configuration Release --output ./artifacts
 
             - name: NuGet login (trusted publishing, short-lived key)
               id: login

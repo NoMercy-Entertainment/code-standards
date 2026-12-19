@@ -28,5 +28,10 @@ jobs:
             - name: Unit tests
               run: dotnet test tests/NoMercy.Strict.Tests/NoMercy.Strict.Tests.csproj --configuration Release
 
+            - name: Count tool tests
+              run: dotnet test tests/NoMercy.Strict.Count.Tests/NoMercy.Strict.Count.Tests.csproj --configuration Release
+
             - name: Pack
-              run: dotnet pack src/NoMercy.Strict/NoMercy.Strict.csproj --configuration Release --output ./artifacts
+              run: |
+                  dotnet pack src/NoMercy.Strict/NoMercy.Strict.csproj --configuration Release --output ./artifacts
+                  dotnet pack src/NoMercy.Strict.Count/NoMercy.Strict.Count.csproj --configuration Release --output ./artifacts

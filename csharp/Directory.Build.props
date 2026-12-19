@@ -1,7 +1,7 @@
 <Project>
 	<!--
-		Merge these properties into the repo's own Directory.Build.props. scripts/check.mjs
-		fails when one of them is missing or has another value. Repo facts (Version, Authors,
+		Merge these properties into the repo's own Directory.Build.props. The standards
+		check fails when one of them is missing or has another value. Repo facts (Version, Authors,
 		PackageProjectUrl) stay in the repo's file.
 	-->
 	<PropertyGroup>

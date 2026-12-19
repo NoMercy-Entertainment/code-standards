@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<RootNamespace>NoMercy.Strict.Count</RootNamespace>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PackAsTool>true</PackAsTool>
+		<ToolCommandName>strict-count</ToolCommandName>
+		<PackageId>NoMercy.Strict.Count</PackageId>
+		<Version>0.1.0</Version>
+		<Authors>NoMercy Entertainment</Authors>
+		<Description>Counts the NoMercy.Strict findings of a C# build, for all files, a file list or a branch. Runs with the .NET SDK alone.</Description>
+		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<RepositoryUrl>https://github.com/NoMercy-Entertainment/nomercy-media-server</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="" />
+		<InternalsVisibleTo Include="NoMercy.Strict.Count.Tests" />
+	</ItemGroup>
+</Project>
