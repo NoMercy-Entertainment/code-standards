@@ -17,7 +17,7 @@
 
   <PropertyGroup>
     <PackageId>NoMercy.Strict</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>NoMercy Entertainment</Authors>
     <Description>The NoMercy strict C# rules as one import: the house analyzers and the build settings that go with them.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
