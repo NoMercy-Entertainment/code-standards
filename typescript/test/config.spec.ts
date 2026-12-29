@@ -52,6 +52,7 @@ describe('strict()', () => {
 		expect(found).toContain('strict/no-history-comments');
 		expect(found).toContain('strict/no-object-literal-cast');
 		expect(found).toContain('strict/no-unknown-cast');
+		expect(found).toContain('strict/no-parsed-json-cast');
 		expect(found).toContain('strict/no-compat-vocab');
 	});
 
@@ -93,6 +94,7 @@ describe('strict()', () => {
 
 		expect(found).not.toContain('strict/no-object-literal-cast');
 		expect(found).not.toContain('strict/no-unknown-cast');
+		expect(found).not.toContain('strict/no-parsed-json-cast');
 	});
 
 	it('adds the extra ignores to the default ones', async () => {

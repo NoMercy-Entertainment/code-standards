@@ -25,6 +25,7 @@ export function hygiene(free: unknown) {
 	// compat alias for the old name
 	const q = { a: 1 } as { a: number };
 	const text = free as unknown as string;
+	const parsed = JSON.parse(text) as { a: number };
 
-	return [q, text];
+	return [q, text, parsed];
 }

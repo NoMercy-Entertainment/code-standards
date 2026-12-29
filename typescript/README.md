@@ -1,7 +1,7 @@
 # @nomercy-entertainment/strict-typescript
 
 One package gives any TypeScript project the NoMercy strict rules.
-It holds an ESLint flat config, thirteen custom rules, five tsconfig presets, an editorconfig, shared cspell, jscpd and oxlint configs, two git hooks, and a command that sets all of it up.
+It holds an ESLint flat config, fourteen custom rules, five tsconfig presets, an editorconfig, shared cspell, jscpd and oxlint configs, two git hooks, and a command that sets all of it up.
 Add it once and never copy rule files between projects again.
 
 ## Install
@@ -110,7 +110,7 @@ The result is a plain array, so you can add your own entries after it.
 | `importBoundaries` | none                                           | Imports that only some folders may use.                           |
 | `oxlint`           | off                                            | Turns off the ESLint rules that oxlint covers.                    |
 
-## The 13 rules
+## The 14 rules
 
 They live under the plugin name `strict`, for example `strict/body-shape`.
 `strict()` turns all of them on; `strict/no-repeated-template-call` needs `vue: true`. Each name links to its page, with a wrong and a right example.
@@ -125,6 +125,7 @@ They live under the plugin name `strict`, for example `strict/body-shape`.
 | [`strict/no-compat-vocab`](docs/rules/no-compat-vocab.md) | Compat markers in comments and the compat words you list. | No |
 | [`strict/no-history-comments`](docs/rules/no-history-comments.md) | Bug-number history, section marks, and TODO with no issue. | No |
 | [`strict/no-object-literal-cast`](docs/rules/no-object-literal-cast.md) | `{ ... } as T`. | No |
+| [`strict/no-parsed-json-cast`](docs/rules/no-parsed-json-cast.md) | `JSON.parse(...) as T` and `.json() as T`. | No |
 | [`strict/no-redundant-type-annotation`](docs/rules/no-redundant-type-annotation.md) | An annotation that repeats the value's type. Needs types. | Yes |
 | [`strict/no-repeated-template-call`](docs/rules/no-repeated-template-call.md) | The same call twice in one Vue template. | No |
 | [`strict/no-single-letter-ident`](docs/rules/no-single-letter-ident.md) | One-letter names, except `x`, `y`, `z`, `i`, `j` and `k`. | No |
@@ -169,7 +170,7 @@ See [the CLI](docs/cli.md).
 The rule set comes from the NomNomzBot dashboard config. It had 20 config entries.
 Two of them (Vue essential and typescript-eslint recommended) share one row below, so the table has 19 rows.
 All 19 rows are in this package. The 8 rows that need a plugin or a project folder are options.
-The five hygiene rules come from the NoMercy player libraries. They are extra, so they have no row.
+The six hygiene rules come from the NoMercy player libraries. They are extra, so they have no row.
 
 | #   | Source block                                    | Where it went                                                        |
 | --- | ----------------------------------------------- | -------------------------------------------------------------------- |
@@ -193,8 +194,8 @@ The five hygiene rules come from the NoMercy player libraries. They are extra, s
 | 18  | `app/api-client-only-in-api`                    | `strict/import-boundaries-*`, set by the `importBoundaries` option.  |
 | 19  | `pluginOxlint`                                  | The `oxlint` option and the shipped `oxlintrc.json`.                 |
 
-The five hygiene rules are `strict/no-single-letter-ident`, `strict/no-history-comments`, `strict/no-object-literal-cast`, `strict/no-unknown-cast` and `strict/no-compat-vocab`.
-The config block that holds them is `strict/hygiene`, and `strict/hygiene-tests` turns three of them off in test files.
+The six hygiene rules are `strict/no-single-letter-ident`, `strict/no-history-comments`, `strict/no-object-literal-cast`, `strict/no-unknown-cast`, `strict/no-parsed-json-cast` and `strict/no-compat-vocab`.
+The config block that holds them is `strict/hygiene`, and `strict/hygiene-tests` turns four of them off in test files.
 
 ## Versioning
 
@@ -213,7 +214,7 @@ npm test
 npm run lint
 ```
 
-`npm test` runs the thirteen rule specs, the config test, the tool config test, the CLI test and the docs test.
+`npm test` runs the fourteen rule specs, the config test, the tool config test, the CLI test and the docs test.
 The config test lints `fixtures/bad.ts` and expects every planted defect. It lints `fixtures/good.ts` in the same run and expects none.
 The package lints itself with the built output, so run `npm run build` before `npm run lint`.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New rule `strict/no-parsed-json-cast`: a cast on `JSON.parse(...)` or on a `.json()` call is refused. `strict()` turns it on, so a project that casts parsed JSON fails until it reads the value through a guard. Off in test files.
+
 ## 0.3.0
 
 - New rule `strict/no-repeated-template-call`, on with `vue: true`: a Vue template may not run the same call twice in one render. A composable gives the value once. A project that passed before can fail on it.

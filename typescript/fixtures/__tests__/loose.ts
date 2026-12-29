@@ -17,6 +17,7 @@ export function loose(key: string, left: number[], right: number[], free: unknow
 export function looseCasts(free: unknown) {
 	const shape = { a: 1 } as { a: number };
 	const text = free as unknown as string;
+	const parsed = JSON.parse(text) as { a: number };
 
-	return [shape, text];
+	return [shape, text, parsed];
 }

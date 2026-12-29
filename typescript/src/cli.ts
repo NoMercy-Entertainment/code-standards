@@ -52,9 +52,60 @@ function readText(dir: string, file: string): string {
 	return fs.readFileSync(path.join(dir, file), 'utf8');
 }
 
+type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+type JsonRecord = Record<string, Json>;
+
+function isRecord(value: Json | undefined): value is JsonRecord {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+// The entries whose value is text; undefined when the value is no object.
+function textEntries(value: Json | undefined): Record<string, string> | undefined {
+	if (!isRecord(value))
+		return undefined;
+
+	const texts: Record<string, string> = {};
+
+	for (const [key, entry] of Object.entries(value)) {
+		if (typeof entry === 'string') {
+			texts[key] = entry;
+		}
+	}
+
+	return texts;
+}
+
+// The fields this command reads from a package.json; a wrong field is left out.
+function packageOf(text: string): PackageJson {
+	const value: Json = JSON.parse(text);
+	const manifest: PackageJson = {};
+
+	if (!isRecord(value))
+		return manifest;
+
+	const scripts = textEntries(value['scripts']);
+	const bin = typeof value['bin'] === 'string'
+		? value['bin']
+		: textEntries(value['bin']);
+
+	if (typeof value['type'] === 'string') {
+		manifest.type = value['type'];
+	}
+
+	if (scripts !== undefined) {
+		manifest.scripts = scripts;
+	}
+
+	if (bin !== undefined) {
+		manifest.bin = bin;
+	}
+
+	return manifest;
+}
+
 function readPackage(dir: string) {
 	return exists(dir, 'package.json')
-		? JSON.parse(readText(dir, 'package.json')) as PackageJson
+		? packageOf(readText(dir, 'package.json'))
 		: {} as const satisfies PackageJson;
 }
 
@@ -304,7 +355,7 @@ function findBin(cwd: string, name: string): string | undefined {
 		const manifest = path.join(dir, 'node_modules', name, 'package.json');
 
 		if (fs.existsSync(manifest)) {
-			const { bin } = JSON.parse(fs.readFileSync(manifest, 'utf8')) as PackageJson;
+			const { bin } = packageOf(fs.readFileSync(manifest, 'utf8'));
 			const file = typeof bin === 'string'
 				? bin
 				: Object.values(bin ?? {})[0];

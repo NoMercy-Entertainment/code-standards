@@ -14,6 +14,7 @@ import { membersPerLine } from './rules/members-per-line.js';
 import { noCompatVocab } from './rules/no-compat-vocab.js';
 import { noHistoryComments } from './rules/no-history-comments.js';
 import { noObjectLiteralCast } from './rules/no-object-literal-cast.js';
+import { noParsedJsonCast } from './rules/no-parsed-json-cast.js';
 import { noRedundantTypeAnnotation } from './rules/no-redundant-type-annotation.js';
 import { noRepeatedTemplateCall } from './rules/no-repeated-template-call.js';
 import { noSingleLetterIdent } from './rules/no-single-letter-ident.js';
@@ -39,6 +40,7 @@ export const rules = {
 	'no-compat-vocab': documented('no-compat-vocab', 'Ban compat markers in comments and the compat words a project lists.', noCompatVocab),
 	'no-history-comments': documented('no-history-comments', 'Ban bug-number history, spec section marks and TODO notes without an issue reference.', noHistoryComments),
 	'no-object-literal-cast': documented('no-object-literal-cast', 'Type an object literal at construction instead of casting it.', noObjectLiteralCast),
+	'no-parsed-json-cast': documented('no-parsed-json-cast', 'Read parsed JSON through a guard instead of casting it.', noParsedJsonCast),
 	'no-redundant-type-annotation': documented('no-redundant-type-annotation', 'Drop a type annotation that repeats the type of the value.', noRedundantTypeAnnotation),
 	'no-repeated-template-call': documented('no-repeated-template-call', 'Take a value a Vue template needs more than once from a composable, so its call runs once.', noRepeatedTemplateCall),
 	'no-single-letter-ident': documented('no-single-letter-ident', 'Ban one-letter names except x, y, z, i, j and k.', noSingleLetterIdent),

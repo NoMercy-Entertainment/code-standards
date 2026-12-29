@@ -582,6 +582,7 @@ export function strict(options: StrictOptions = {}): Linter.Config[] {
 				'strict/no-history-comments': 'error',
 				'strict/no-object-literal-cast': 'error',
 				'strict/no-unknown-cast': 'error',
+				'strict/no-parsed-json-cast': 'error',
 				'strict/no-compat-vocab': ['error', {
 					words: {
 						...options.compatVocab,
@@ -601,6 +602,7 @@ export function strict(options: StrictOptions = {}): Linter.Config[] {
 			rules: {
 				'strict/no-object-literal-cast': 'off',
 				'strict/no-unknown-cast': 'off',
+				'strict/no-parsed-json-cast': 'off',
 				'strict/no-compat-vocab': 'off',
 			},
 		},
