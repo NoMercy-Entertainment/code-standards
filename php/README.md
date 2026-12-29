@@ -1,14 +1,36 @@
 # PHP
 
-Laravel Pint with the `laravel` preset, as `saas/nomercy-tv` uses it (`composer.json` require-dev `laravel/pint ^1.18`; `CLAUDE.md` "Laravel Pint for formatting").
+The PHP standard is Laravel Pint with the `laravel` preset.
 
-| File | Goes to | Holds |
+[All languages](../README.md)
+
+## Set up
+
+| Copy | To | Your copy must |
 |---|---|---|
-| `pint.json` | `pint.json` in the repo root | The `laravel` preset, with `indentation_type` off so tabs are allowed. |
+| `pint.json` | the repo root | be identical |
 
-Indent is a tab shown 4 wide, from the root `.editorconfig` (the `*` section covers `.php`).
-Pint cannot enforce tabs, so the editor does. `indentation_type` is the one rule it would otherwise force to 4 spaces.
+```sh
+composer require --dev laravel/pint
+```
 
-Run: `pint --test --config pint.json`. The lint workflow runs it when `php: true`.
+## What it sets
 
-No PHPStan or Larastan config exists in `saas/nomercy-tv`, so none is standardised here.
+The `laravel` preset, with one rule off: `indentation_type`. That rule would force 4 spaces, and our indent is a tab.
+Pint cannot enforce tabs, so the shared `.editorconfig` does that in your editor.
+
+## Rules
+
+Pint's [`laravel` preset](https://laravel.com/docs/pint#presets) is the rule list. There is no PHPStan or Larastan config in this standard.
+
+## Check
+
+```sh
+vendor/bin/pint --test --config pint.json
+```
+
+In CI: `php: true`. See [lint in CI](../README.md#lint-in-ci).
+
+## Work on it
+
+After a change to `pint.json`, run `npm test` in the root of this repo.

@@ -1,68 +1,48 @@
 # code-standards
 
-One code standard for every NoMercy repo.
-It holds the config files for C#, Kotlin, TypeScript, C and shell, a reusable CI lint workflow, and a script that tells a repo when it drifts.
+One code standard for every NoMercy repo: the rules, the tools that check them, and one CI workflow.
 
-## Layout
+New code passes with zero findings. When a rule is in the way, change the code. A rule that is wrong is fixed here, for everyone.
 
-| Path | Holds |
-|---|---|
-| [`typescript/`](typescript/README.md) | the `@nomercy-entertainment/strict-typescript` package, with its own docs, tests and release |
-| `csharp/` | `.globalconfig`, `Directory.Build.props` |
-| `kotlin/` | `detekt.yml` |
-| `c/` | `.clang-format`, `.clang-tidy` |
-| `shell/` | `.shellcheckrc` |
-| `php/` | `pint.json` (Laravel Pint, laravel preset) |
-| `.editorconfig` | the shared editor rules, at the root |
-| `RULES.md` | every rule and how it is enforced |
-| `.github/workflows/lint.yml` | the reusable lint workflow |
+## Pick your language
 
-## Indent
+| Language | You get | How | Checked by |
+|---|---|---|---|
+| [TypeScript and Vue](typescript/README.md) | `@nomercy-entertainment/strict-typescript` | install from npm | ESLint, tsc, oxlint, jscpd, cspell |
+| [C#](csharp/README.md) | `NoMercy.Strict` and two config files | install from NuGet, copy the files | `dotnet build`, `dotnet format`, CSharpier |
+| [Kotlin](kotlin/README.md) | `detekt.yml` | copy | detekt, ktlint |
+| [PHP](php/README.md) | `pint.json` | copy | Laravel Pint |
+| [C and C++](c/README.md) | `.clang-format`, `.clang-tidy` | copy | clang-format, clang-tidy |
+| [Shell](shell/README.md) | `.shellcheckrc` | copy | shellcheck, shfmt |
 
-One tab, shown 4 columns wide, in every format that allows tabs (decided 2026-12-14). YAML and Markdown use 4 spaces, because YAML forbids tabs and Markdown renders them as code blocks.
+Every page has the same order: set up, what it sets, rules, check, work on it.
 
-## What a repo gets
+## Set up any repo
 
-| Language | Standard files | Enforced by |
-|---|---|---|
-| All | `.editorconfig` | every IDE, `dotnet format`, ktlint, shfmt |
-| C# | `csharp/.globalconfig`, `csharp/Directory.Build.props` | `dotnet build` (EnforceCodeStyleInBuild), `dotnet format --verify-no-changes`, CSharpier when the repo opts in |
-| Kotlin | `kotlin/detekt.yml`, ktlint keys in `.editorconfig` | detekt, ktlint |
-| TypeScript | `typescript/` is the published package `@nomercy-entertainment/strict-typescript` | ESLint, oxlint, jscpd, cspell, tsc |
-| C and C++ | `c/.clang-format`, `c/.clang-tidy` | clang-format, clang-tidy |
-| Shell | `shell/.shellcheckrc`, shfmt keys in `.editorconfig` | shellcheck, shfmt |
-| PHP | `php/pint.json` | Laravel Pint (`pint --test --config pint.json`) |
+1. Copy [`.editorconfig`](.editorconfig) to the root of your repo, unchanged. It holds the layout rules for every language.
+2. Follow the page of each language you use.
+3. Add the [CI workflow](#lint-in-ci).
+4. Run the [drift check](#check-for-drift).
 
-TypeScript is not copied. The package lives in `typescript/`, and a TypeScript repo depends on it.
-Its docs: [install and quick start](typescript/README.md), [options](typescript/docs/options.md), [CLI](typescript/docs/cli.md), [git hooks](typescript/docs/hooks.md), [tool configs](typescript/docs/tools.md), [tsconfig presets](typescript/docs/tsconfig.md), [one page per rule](typescript/docs/rules) and the [changelog](typescript/CHANGELOG.md).
+Do this before the first source file. Adding strict rules to a finished project is a lot more work.
 
-`RULES.md` lists every rule: its id, the tool and exact setting that enforces it, and the file and line it came from.
-A rule no tool can enforce is a row too, marked "not enforceable by a tool" with the reason.
+**Indent** is one tab, shown 4 columns wide. YAML and Markdown use 4 spaces: YAML forbids tabs, and Markdown shows them as code blocks.
 
-## Where each file goes
-
-| In this repo | In your repo | How it is checked |
-|---|---|---|
-| `.editorconfig` | `.editorconfig` | identical |
-| `csharp/.globalconfig` | `.globalconfig` | identical |
-| `csharp/Directory.Build.props` | `Directory.Build.props` | each property in it is present with the same value; your repo keeps its own facts (version, authors) |
-| `kotlin/detekt.yml` | `config/detekt/detekt.yml` | identical |
-| `c/.clang-format`, `c/.clang-tidy` | repo root | identical |
-| `shell/.shellcheckrc` | repo root | identical |
-| `typescript/package.json` | none | `package.json` lists `@nomercy-entertainment/strict-typescript` |
-
-Remove every `csharp_*` and `dotnet_*` key from your own `.editorconfig`. An `.editorconfig` key beats a global config, so a leftover copy would hide a drift.
-
-## Check a repo
+## Check for drift
 
 ```sh
-node scripts/check.mjs <path to the repo>
+node scripts/check.mjs <path to your repo>
 ```
 
-Exit 0 means the repo carries the standard files. Exit 1 prints one `drift:` line per problem. Exit 2 is a usage error.
-It detects the languages from file extensions. Folders such as `node_modules`, `bin`, `obj` and `build` are skipped.
+It finds the languages in your repo and compares your copies with this standard. It does not run a linter.
 
-A repo that must differ declares it in `.code-standards.json`, with a reason for each file:
+| Exit code | Meaning |
+|---|---|
+| 0 | The repo carries the standard files. |
+| 1 | It does not. One `drift:` line per problem. |
+| 2 | The command was wrong. |
+
+A repo that must differ says so in `.code-standards.json`, with a reason for each file. An override without a reason is a drift.
 
 ```json
 {
@@ -71,9 +51,9 @@ A repo that must differ declares it in `.code-standards.json`, with a reason for
 }
 ```
 
-An override without a reason, or for a file the standard does not carry, is a drift.
-
 ## Lint in CI
+
+Turn on the languages you have:
 
 ```yaml
 jobs:
@@ -84,39 +64,48 @@ jobs:
       typescript: true
 ```
 
-Inputs: `check-standards` (default true), `csharp`, `kotlin`, `typescript`, `c`, `shell`, `dotnet-solution`, `dotnet-version`, `csharpier`, `detekt-command`, `node-version`, `package-manager` (npm, yarn or pnpm), `standards-ref`.
-Every job ends by failing when the run left a file in the working tree.
+| Input | Default | What it does |
+|---|---|---|
+| `csharp`, `kotlin`, `typescript`, `c`, `shell`, `php` | `false` | Runs the checks of that language. |
+| `check-standards` | `true` | Runs the drift check. |
+| `standards-ref` | `master` | The branch, tag or commit of this repo the drift check comes from. |
+| `dotnet-solution` | the one in the root | The solution or project to build. |
+| `dotnet-version` | `10.0.x` | The .NET SDK. |
+| `csharpier` | `false` | Also runs `dotnet csharpier check .` |
+| `detekt-command` | `./gradlew detekt` | How your repo starts detekt. |
+| `node-version` | `22` | Node, for the TypeScript job and the drift check. |
+| `package-manager` | `npm` | `npm`, `yarn` or `pnpm`. |
+| `php-version` | `8.4` | PHP, for the PHP job. |
 
-## Lint on your machine
+Every language job also fails when it leaves a file behind in the working tree.
 
-| Language | Command |
-|---|---|
-| Standard files | `node scripts/check.mjs .` |
-| C# | `dotnet build --no-incremental`, then `dotnet format style --verify-no-changes --severity warn` and `dotnet format whitespace --verify-no-changes`; with CSharpier: `dotnet csharpier check .` |
-| Kotlin | `ktlint "**/*.kt" "**/*.kts"`, then `./gradlew detekt` |
-| TypeScript | `npm run lint` and `npm run typecheck` |
-| C and C++ | `clang-format --dry-run --Werror <files>` and `clang-tidy <files>` |
-| Shell | `shellcheck <files>` and `shfmt -i 0 -d <files>` |
-| PHP | `pint --test --config pint.json` |
+## Every rule in one list
 
-## Where each rule came from
+[RULES.md](RULES.md) has one row per rule: its id, the tool and setting that enforces it, and where it came from.
+A rule that no tool can enforce is in the list too, with the reason.
 
-The rule list is extracted by script from the files in `rules/sources.json`: the Code Quality Bar and the dashboard lint setup of NomNomzBot, the media server and Arcanum `.editorconfig` and `Directory.Build.props`, the media server analyzers, the KMP player detekt file, and `typescript/` in this repo.
+## Work on it
+
+```sh
+npm test
+npm run rules:check
+```
+
+`rules:check` fails when `RULES.md` is out of date, when a rule has no enforcement and no reason, or when a named setting is gone from a standard file.
+
+`RULES.md` is generated. Do not edit it by hand:
+
+- `rules/sources.json` names the files the rules come from: the NomNomzBot code quality bar and dashboard lint setup, the media server, Arcanum, the KMP player and `typescript/` in this repo.
+- `rules/enforcement.json` says how a rule is enforced when the default does not fit.
+- `rules/extensions.json` holds the rules this repo adds for Kotlin layout, C and shell.
 
 ```sh
 node scripts/extract-rules.mjs --sources rules/sources.json --root NOMNOMZBOT=<checkout> --root MEDIA_SERVER=<checkout> \
   --root ARCANUM=<checkout> --root PLAYER_KMP=<checkout> --root CODE_STANDARDS=. --out rules/source-rules.json
-node scripts/build-rules.mjs
+npm run rules:build
 ```
 
-`rules/enforcement.json` says how each rule is enforced when the default lookup does not fit, and `rules/extensions.json` holds the rules this repo adds for Kotlin layout, C and shell.
-`node scripts/build-rules.mjs --check` fails when `RULES.md` is stale, when a rule has no enforcement and no reason, or when a named setting is missing from a standard file.
-
-## Tests
-
-```sh
-npm test
-```
+A new language needs a folder with a README in the same order, a row in `standards.json`, a job in `lint.yml` and a row in the table at the top. `npm test` checks the README.
 
 ## License
 

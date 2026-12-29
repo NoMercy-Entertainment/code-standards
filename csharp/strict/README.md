@@ -1,15 +1,16 @@
 # NoMercy.Strict
 
-The NoMercy strict C# rules as one import.
-A project that references this package gets the house analyzers and the build settings that go with them.
+The NoMercy strict C# rules as one package: our own analyzers, and the build settings that go with them.
 
-## Use
+[The whole C# standard](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/README.md) · [All languages](https://github.com/NoMercy-Entertainment/code-standards)
+
+## Set up
 
 ```xml
-<PackageReference Include="NoMercy.Strict" Version="0.1.0" PrivateAssets="all" />
+<PackageReference Include="NoMercy.Strict" Version="0.1.1" PrivateAssets="all" />
 ```
 
-The package adds nothing to the output of your project. It works only in the build.
+The package works only in the build. It adds nothing to the output of your project.
 
 ## What it sets
 
@@ -29,24 +30,27 @@ The package adds nothing to the output of your project. It works only in the bui
 | NMS001 | Use `IStorage.CombinePath` for a storage path, not `System.IO.Path.Combine`. |
 | NMS002 | Do not take a storage path apart with `System.IO.Path` methods. |
 | NMS003 | A hosted service filter that leaves out a cancellation checks the cancellation token. |
-| [NMS101](docs/rules/NMS101.md) | Name the type; no `var`. |
-| [NT0001](docs/rules/NT0001.md) | Use a switch expression; no ternary. An error everywhere, with a code fix. |
-| [NMS103](docs/rules/NMS103.md) | No `dynamic`. |
-| [NMS104](docs/rules/NMS104.md) | Await a task; no `.Result`, `.Wait()` or `GetResult()`. |
-| [NMS105](docs/rules/NMS105.md) | No `async void`. |
-| [NMS106](docs/rules/NMS106.md) | A catch handles the error; no empty or log-only catch. |
-| [NMS107](docs/rules/NMS107.md) | No `Thread.Sleep`. |
-| [NMS108](docs/rules/NMS108.md) | A regex has a match timeout. |
-| [NMS109](docs/rules/NMS109.md) | Keep the task of `Task.Run`. |
-| [NMS110](docs/rules/NMS110.md) | A union stays off the wire and out of the database. |
-| [NMS111](docs/rules/NMS111.md) | A union always has a value; no `default`. |
-| [NMS112](docs/rules/NMS112.md) | A switch over a union names every case; no catch-all. |
+| [NMS101](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS101.md) | Name the type; no `var`. |
+| [NT0001](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NT0001.md) | Use a switch expression; no ternary. An error everywhere, with a code fix. |
+| [NMS103](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS103.md) | No `dynamic`. |
+| [NMS104](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS104.md) | Await a task; no `.Result`, `.Wait()` or `GetResult()`. |
+| [NMS105](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS105.md) | No `async void`. |
+| [NMS106](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS106.md) | A catch handles the error; no empty or log-only catch. |
+| [NMS107](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS107.md) | No `Thread.Sleep`. |
+| [NMS108](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS108.md) | A regex has a match timeout. |
+| [NMS109](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS109.md) | Keep the task of `Task.Run`. |
+| [NMS110](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS110.md) | A union stays off the wire and out of the database. |
+| [NMS111](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS111.md) | A union always has a value; no `default`. |
+| [NMS112](https://github.com/NoMercy-Entertainment/code-standards/blob/master/csharp/strict/docs/rules/NMS112.md) | A switch over a union names every case; no catch-all. |
 
 A rule that is wrong is fixed here. A project does not switch a rule off.
 
-## Old code: count it, then bring the count down
+## Check
 
-New code has zero findings: a finding stops the build.
+`dotnet build` is the check. A finding stops the build.
+
+### Old code: count it, then bring the count down
+
 A repo with code from before these rules sets one property in its `Directory.Build.props`:
 
 ```xml
@@ -75,6 +79,8 @@ Exit codes: 0 ok, 1 above `--max` or an unreadable input, 2 neither `--project` 
 
 ## Work on it
 
+In [`csharp/strict` of code-standards](https://github.com/NoMercy-Entertainment/code-standards/tree/master/csharp/strict):
+
 ```bash
 dotnet test tests/NoMercy.Strict.Tests
 dotnet test tests/NoMercy.Strict.Count.Tests
@@ -83,3 +89,7 @@ dotnet pack src/NoMercy.Strict.Count -c Release -o out
 ```
 
 Each rule has a test in `tests/NoMercy.Strict.Tests`. The count tool has its tests in `tests/NoMercy.Strict.Count.Tests`.
+
+## License
+
+Apache-2.0
