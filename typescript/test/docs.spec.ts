@@ -25,10 +25,10 @@ function markdownFiles(): string[] {
 }
 
 describe('rule documentation', () => {
-	it('gives each of the 12 rules a url and a page that exists', () => {
+	it('gives each of the 13 rules a url and a page that exists', () => {
 		const names = Object.keys(rules);
 
-		expect(names).toHaveLength(12);
+		expect(names).toHaveLength(13);
 
 		const problems: string[] = [];
 

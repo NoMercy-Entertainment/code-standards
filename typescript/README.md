@@ -1,7 +1,7 @@
 # @nomercy-entertainment/strict-typescript
 
 One package gives any TypeScript project the NoMercy strict rules.
-It holds an ESLint flat config, twelve custom rules, five tsconfig presets, an editorconfig, shared cspell, jscpd and oxlint configs, two git hooks, and a command that sets all of it up.
+It holds an ESLint flat config, thirteen custom rules, five tsconfig presets, an editorconfig, shared cspell, jscpd and oxlint configs, two git hooks, and a command that sets all of it up.
 Add it once and never copy rule files between projects again.
 
 ## Install
@@ -110,10 +110,10 @@ The result is a plain array, so you can add your own entries after it.
 | `importBoundaries` | none                                           | Imports that only some folders may use.                           |
 | `oxlint`           | off                                            | Turns off the ESLint rules that oxlint covers.                    |
 
-## The 12 rules
+## The 13 rules
 
 They live under the plugin name `strict`, for example `strict/body-shape`.
-`strict()` turns all of them on. Each name links to its page, with a wrong and a right example.
+`strict()` turns all of them on; `strict/no-repeated-template-call` needs `vue: true`. Each name links to its page, with a wrong and a right example.
 
 | Rule | What it catches | Fixable |
 | ---- | --------------- | ------- |
@@ -126,6 +126,7 @@ They live under the plugin name `strict`, for example `strict/body-shape`.
 | [`strict/no-history-comments`](docs/rules/no-history-comments.md) | Bug-number history, section marks, and TODO with no issue. | No |
 | [`strict/no-object-literal-cast`](docs/rules/no-object-literal-cast.md) | `{ ... } as T`. | No |
 | [`strict/no-redundant-type-annotation`](docs/rules/no-redundant-type-annotation.md) | An annotation that repeats the value's type. Needs types. | Yes |
+| [`strict/no-repeated-template-call`](docs/rules/no-repeated-template-call.md) | The same call twice in one Vue template. | No |
 | [`strict/no-single-letter-ident`](docs/rules/no-single-letter-ident.md) | One-letter names, except `x`, `y`, `z`, `i`, `j` and `k`. | No |
 | [`strict/no-unknown-cast`](docs/rules/no-unknown-cast.md) | `as unknown as T` with no comment that says why. | No |
 | [`strict/trailing-arrow-argument`](docs/rules/trailing-arrow-argument.md) | An arrow after another argument that starts its body on the arrow line. | Yes |
@@ -212,7 +213,7 @@ npm test
 npm run lint
 ```
 
-`npm test` runs the twelve rule specs, the config test, the tool config test, the CLI test and the docs test.
+`npm test` runs the thirteen rule specs, the config test, the tool config test, the CLI test and the docs test.
 The config test lints `fixtures/bad.ts` and expects every planted defect. It lints `fixtures/good.ts` in the same run and expects none.
 The package lints itself with the built output, so run `npm run build` before `npm run lint`.
 

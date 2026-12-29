@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- New rule `strict/no-repeated-template-call`, on with `vue: true`: a Vue template may not run the same call twice in one render. A composable gives the value once. A project that passed before can fail on it.
+
 ## 0.2.1
 
 - The rule source comments state each decision and its reason in plain words. Rule behavior is unchanged.

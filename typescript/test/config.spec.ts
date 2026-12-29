@@ -320,6 +320,12 @@ describe('strict({ vue: true })', () => {
 		expect(ids(messages)).toContain('vue/no-restricted-syntax');
 	});
 
+	it('reports a call that a template of Bad.vue runs twice', async () => {
+		const messages = await lint('Bad.vue', { vue: true });
+
+		expect(ids(messages)).toContain('strict/no-repeated-template-call');
+	});
+
 	it('reports nothing in Good.vue', async () => {
 		const messages = await lint('Good.vue', { vue: true });
 

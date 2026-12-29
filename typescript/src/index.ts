@@ -442,6 +442,13 @@ export function strict(options: StrictOptions = {}): Linter.Config[] {
 							],
 						},
 					} as const satisfies Config,
+					{
+						name: 'strict/vue-template-calls',
+						files: ['**/*.vue'],
+						...skipGenerated,
+						plugins: strictPlugin,
+						rules: { 'strict/no-repeated-template-call': 'error' },
+					} as const satisfies Config,
 				]
 			: [],
 

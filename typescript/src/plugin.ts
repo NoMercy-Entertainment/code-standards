@@ -15,6 +15,7 @@ import { noCompatVocab } from './rules/no-compat-vocab.js';
 import { noHistoryComments } from './rules/no-history-comments.js';
 import { noObjectLiteralCast } from './rules/no-object-literal-cast.js';
 import { noRedundantTypeAnnotation } from './rules/no-redundant-type-annotation.js';
+import { noRepeatedTemplateCall } from './rules/no-repeated-template-call.js';
 import { noSingleLetterIdent } from './rules/no-single-letter-ident.js';
 import { noUnknownCast } from './rules/no-unknown-cast.js';
 import { trailingArrowArgument } from './rules/trailing-arrow-argument.js';
@@ -39,6 +40,7 @@ export const rules = {
 	'no-history-comments': documented('no-history-comments', 'Ban bug-number history, spec section marks and TODO notes without an issue reference.', noHistoryComments),
 	'no-object-literal-cast': documented('no-object-literal-cast', 'Type an object literal at construction instead of casting it.', noObjectLiteralCast),
 	'no-redundant-type-annotation': documented('no-redundant-type-annotation', 'Drop a type annotation that repeats the type of the value.', noRedundantTypeAnnotation),
+	'no-repeated-template-call': documented('no-repeated-template-call', 'Take a value a Vue template needs more than once from a composable, so its call runs once.', noRepeatedTemplateCall),
 	'no-single-letter-ident': documented('no-single-letter-ident', 'Ban one-letter names except x, y, z, i, j and k.', noSingleLetterIdent),
 	'no-unknown-cast': documented('no-unknown-cast', 'Ban as unknown as T without an inline comment that says why.', noUnknownCast),
 	'trailing-arrow-argument': documented('trailing-arrow-argument', 'Start the body of an arrow that follows another argument on the line after the arrow.', trailingArrowArgument),
