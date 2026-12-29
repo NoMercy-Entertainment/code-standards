@@ -7,7 +7,7 @@ It holds the config files for C#, Kotlin, TypeScript, C and shell, a reusable CI
 
 | Path | Holds |
 |---|---|
-| `typescript/` | the strict-typescript package, with its own tests and release |
+| [`typescript/`](typescript/README.md) | the `@nomercy-entertainment/strict-typescript` package, with its own docs, tests and release |
 | `csharp/` | `.globalconfig`, `Directory.Build.props` |
 | `kotlin/` | `detekt.yml` |
 | `c/` | `.clang-format`, `.clang-tidy` |
@@ -34,6 +34,7 @@ One tab, shown 4 columns wide, in every format that allows tabs (decided 2026-12
 | PHP | `php/pint.json` | Laravel Pint (`pint --test --config pint.json`) |
 
 TypeScript is not copied. The package lives in `typescript/`, and a TypeScript repo depends on it.
+Its docs: [install and quick start](typescript/README.md), [options](typescript/docs/options.md), [CLI](typescript/docs/cli.md), [git hooks](typescript/docs/hooks.md), [tool configs](typescript/docs/tools.md), [tsconfig presets](typescript/docs/tsconfig.md), [one page per rule](typescript/docs/rules) and the [changelog](typescript/CHANGELOG.md).
 
 `RULES.md` lists every rule: its id, the tool and exact setting that enforces it, and the file and line it came from.
 A rule no tool can enforce is a row too, marked "not enforceable by a tool" with the reason.
@@ -100,11 +101,11 @@ Every job ends by failing when the run left a file in the working tree.
 
 ## Where each rule came from
 
-The rule list is extracted by script from the files in `rules/sources.json`: the Code Quality Bar and the dashboard lint setup of NomNomzBot, the media server and Arcanum `.editorconfig` and `Directory.Build.props`, the media server analyzers, the KMP player detekt file, and `strict-typescript`.
+The rule list is extracted by script from the files in `rules/sources.json`: the Code Quality Bar and the dashboard lint setup of NomNomzBot, the media server and Arcanum `.editorconfig` and `Directory.Build.props`, the media server analyzers, the KMP player detekt file, and `typescript/` in this repo.
 
 ```sh
 node scripts/extract-rules.mjs --sources rules/sources.json --root NOMNOMZBOT=<checkout> --root MEDIA_SERVER=<checkout> \
-  --root ARCANUM=<checkout> --root PLAYER_KMP=<checkout> --root STRICT_TYPESCRIPT=<checkout> --out rules/source-rules.json
+  --root ARCANUM=<checkout> --root PLAYER_KMP=<checkout> --root CODE_STANDARDS=. --out rules/source-rules.json
 node scripts/build-rules.mjs
 ```
 

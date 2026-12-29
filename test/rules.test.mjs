@@ -115,7 +115,12 @@ test('the repo carries no personal name, local path or private address', () => {
 		for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
 			const full = path.join(folder, entry.name);
 
-			if (entry.isDirectory() && !skip.has(entry.name)) {
+			// In a git worktree, .git is a file that holds a local path.
+			if (skip.has(entry.name)) {
+				continue;
+			}
+
+			if (entry.isDirectory()) {
 				pending.push(full);
 			}
 			else if (entry.isFile() && !full.endsWith('rules.test.mjs')) {
