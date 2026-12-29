@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - New rule `strict/no-parsed-json-cast`: a cast on `JSON.parse(...)` or on a `.json()` call is refused. `strict()` turns it on, so a project that casts parsed JSON fails until it reads the value through a guard. Off in test files.
 
